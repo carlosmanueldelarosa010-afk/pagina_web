@@ -206,12 +206,19 @@
       color: var(--text-muted);
     }
 
+    /* Control de visibilidad explícito para evitar cualquier conflicto CSS o de sandbox */
     .view-section {
       display: none;
     }
 
     .view-section.active-view {
-      display: block;
+      display: block !important;
+    }
+
+    /* Modo "ver ambas áreas": permite inspeccionar POS y PedidosYa/Uber Eats juntos si el usuario lo activa */
+    body.show-both-views #vista-pos,
+    body.show-both-views #vista-delivery {
+      display: block !important;
     }
 
     /* Hero */
@@ -849,7 +856,7 @@
 <body>
   <header>
     <div class="container nav">
-      <a href="#vista-pos" class="brand nav-view-trigger" data-view="pos">
+      <a href="#vista-pos" class="brand nav-view-trigger" data-view="pos" onclick="return btcSwitchView('pos', '', event);">
         <img src="mas-futurista-y-tecnologico.jpg" alt="Logo BTC - Breaking Technology Company" class="brand-logo" />
         <span>
           Breaking Technology
@@ -858,9 +865,9 @@
       </a>
 
       <nav class="nav-links">
-        <a href="#vista-pos" class="nav-view-trigger active-link" data-view="pos">Sistema POS</a>
-        <a href="#planes-pos" class="nav-view-trigger" data-view="pos">Planes POS</a>
-        <a href="#vista-delivery" class="nav-view-trigger" data-view="delivery">PedidosYa y Uber Eats</a>
+        <a href="#vista-pos" class="nav-view-trigger active-link" data-view="pos" onclick="return btcSwitchView('pos', '', event);">Sistema POS</a>
+        <a href="#planes-pos" class="nav-view-trigger" data-view="pos" onclick="return btcSwitchView('pos', '#planes-pos', event);">Planes POS</a>
+        <a href="#vista-delivery" class="nav-view-trigger" data-view="delivery" onclick="return btcSwitchView('delivery', '', event);">PedidosYa y Uber Eats</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -873,11 +880,14 @@
     <div class="container">
       <div class="view-bar" role="region" aria-label="Selector de sección principal">
         <div class="view-switcher">
-          <button type="button" class="view-btn active" id="btnViewPos" data-view="pos" aria-pressed="true">
+          <button type="button" class="view-btn active" id="btnViewPos" data-view="pos" aria-pressed="true" onclick="return btcSwitchView('pos', '', event);">
             Vista Principal · Sistema POS
           </button>
-          <button type="button" class="view-btn delivery-btn" id="btnViewDelivery" data-view="delivery" aria-pressed="false">
+          <button type="button" class="view-btn delivery-btn" id="btnViewDelivery" data-view="delivery" aria-pressed="false" onclick="return btcSwitchView('delivery', '', event);">
             Área Aparte · PedidosYa y Uber Eats
+          </button>
+          <button type="button" class="view-btn" id="btnViewBoth" data-view="both" aria-pressed="false" onclick="return btcSwitchView('both', '#vista-delivery', event);">
+            Ver Ambas Secciones
           </button>
         </div>
         <span class="view-note" id="viewNote">
@@ -905,7 +915,7 @@
             </p>
             <div class="hero-actions">
               <a href="#planes-pos" class="btn btn-primary">Ver planes de BreakPOS</a>
-              <button type="button" class="btn btn-whatsapp" id="jumpToDeliveryBtn">
+              <button type="button" class="btn btn-whatsapp" id="jumpToDeliveryBtn" onclick="return btcSwitchView('delivery', '', event);">
                 Ver área de PedidosYa y Uber Eats
               </button>
             </div>
@@ -1111,7 +1121,7 @@
                 montaje visual, cronograma de alta y paquetes mensuales.
               </p>
             </div>
-            <button type="button" class="btn btn-whatsapp" id="bannerToDeliveryBtn">
+            <button type="button" class="btn btn-whatsapp" id="bannerToDeliveryBtn" onclick="return btcSwitchView('delivery', '#setup-delivery', event);">
               Abrir área de PedidosYa y Uber Eats
             </button>
           </div>
@@ -1139,7 +1149,7 @@
             <div class="hero-actions">
               <a href="#setup-delivery" class="btn btn-green">Ver setup y adicionales</a>
               <a href="#paquetes-delivery" class="btn btn-secondary">Ver paquetes mensuales</a>
-              <button type="button" class="btn btn-secondary" id="backToPosBtn">
+              <button type="button" class="btn btn-secondary" id="backToPosBtn" onclick="return btcSwitchView('pos', '', event);">
                 Volver a vista principal (POS)
               </button>
             </div>
@@ -1549,8 +1559,8 @@
         <span><strong>Breaking Technology Company</strong> · WhatsApp: (849) 545-8608</span>
       </div>
       <div>
-        <a href="#vista-pos" class="nav-view-trigger" data-view="pos">Sistema POS</a> ·
-        <a href="#vista-delivery" class="nav-view-trigger" data-view="delivery">PedidosYa y Uber Eats</a> ·
+        <a href="#vista-pos" class="nav-view-trigger" data-view="pos" onclick="return btcSwitchView('pos', '', event);">Sistema POS</a> ·
+        <a href="#vista-delivery" class="nav-view-trigger" data-view="delivery" onclick="return btcSwitchView('delivery', '', event);">PedidosYa y Uber Eats</a> ·
         <a href="#faq">FAQ</a> ·
         <a href="#contacto">Contacto</a>
       </div>
@@ -1567,82 +1577,78 @@
       localBackupKey: "btc_landing_leads_v1"
     };
 
-    // Cambio entre Vista Principal (Sistema POS) y Área Aparte (PedidosYa y Uber Eats)
-    const viewPosEl = document.getElementById("vista-pos");
-    const viewDeliveryEl = document.getElementById("vista-delivery");
-    const btnViewPos = document.getElementById("btnViewPos");
-    const btnViewDelivery = document.getElementById("btnViewDelivery");
-    const viewNote = document.getElementById("viewNote");
+    // Función global directa (inline onclick + addEventListener) para cambiar de vista sin depender de delegaciones
+    window.btcSwitchView = function btcSwitchView(viewName, targetHash = "", event = null) {
+      if (event && typeof event.preventDefault === "function") {
+        event.preventDefault();
+      }
 
-    function setActiveView(viewName, targetHash = "", options = {}) {
-      const shouldScrollTop = options.scrollTop !== false;
-      const isDelivery = viewName === "delivery";
+      const viewPosEl = document.getElementById("vista-pos");
+      const viewDeliveryEl = document.getElementById("vista-delivery");
+      const btnViewPos = document.getElementById("btnViewPos");
+      const btnViewDelivery = document.getElementById("btnViewDelivery");
+      const btnViewBoth = document.getElementById("btnViewBoth");
+      const viewNote = document.getElementById("viewNote");
+
+      const mode = viewName === "delivery" || viewName === "both" ? viewName : "pos";
+      const showBoth = mode === "both";
+      const isDelivery = mode === "delivery";
+
+      document.body.classList.toggle("show-both-views", showBoth);
 
       if (viewPosEl) {
-        viewPosEl.classList.toggle("active-view", !isDelivery);
-        viewPosEl.hidden = isDelivery;
+        viewPosEl.classList.toggle("active-view", !isDelivery || showBoth);
+        viewPosEl.style.display = (!isDelivery || showBoth) ? "block" : "none";
       }
+
       if (viewDeliveryEl) {
-        viewDeliveryEl.classList.toggle("active-view", isDelivery);
-        viewDeliveryEl.hidden = !isDelivery;
+        viewDeliveryEl.classList.toggle("active-view", isDelivery || showBoth);
+        viewDeliveryEl.style.display = (isDelivery || showBoth) ? "block" : "none";
       }
 
       if (btnViewPos) {
-        btnViewPos.classList.toggle("active", !isDelivery);
-        btnViewPos.setAttribute("aria-pressed", String(!isDelivery));
+        btnViewPos.classList.toggle("active", mode === "pos");
+        btnViewPos.setAttribute("aria-pressed", String(mode === "pos"));
       }
+
       if (btnViewDelivery) {
-        btnViewDelivery.classList.toggle("active", isDelivery);
-        btnViewDelivery.setAttribute("aria-pressed", String(isDelivery));
+        btnViewDelivery.classList.toggle("active", mode === "delivery");
+        btnViewDelivery.setAttribute("aria-pressed", String(mode === "delivery"));
+      }
+
+      if (btnViewBoth) {
+        btnViewBoth.classList.toggle("active", mode === "both");
+        btnViewBoth.setAttribute("aria-pressed", String(mode === "both"));
       }
 
       document.querySelectorAll("header .nav-links a[data-view]").forEach((link) => {
-        link.classList.toggle("active-link", link.dataset.view === viewName);
+        link.classList.toggle("active-link", link.dataset.view === mode);
       });
 
       if (viewNote) {
-        viewNote.innerHTML = isDelivery
-          ? "Mostrando el área aparte de <strong>PedidosYa y Uber Eats</strong>: setup, proceso, paquetes mensuales y términos."
-          : "Mostrando la vista principal del <strong>Sistema POS</strong>. Cambia a <strong>PedidosYa y Uber Eats</strong> para ver sus precios y planes aparte.";
+        if (mode === "both") {
+          viewNote.innerHTML = "Mostrando <strong>Sistema POS</strong> y <strong>PedidosYa y Uber Eats</strong> en una sola vista.";
+        } else if (isDelivery) {
+          viewNote.innerHTML = "Mostrando el área aparte de <strong>PedidosYa y Uber Eats</strong>: setup, proceso, paquetes mensuales y términos.";
+        } else {
+          viewNote.innerHTML = "Mostrando la vista principal del <strong>Sistema POS</strong>. Cambia a <strong>PedidosYa y Uber Eats</strong> para ver sus precios y planes aparte.";
+        }
       }
 
       if (targetHash) {
         const target = document.querySelector(targetHash);
         if (target) {
-          target.scrollIntoView({ behavior: "smooth" });
-          return;
+          target.scrollIntoView({ behavior: "auto" });
+          return false;
         }
       }
 
-      if (shouldScrollTop) {
-        try {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        } catch (_) {
-          window.scrollTo(0, 0);
-        }
-      }
-    }
+      try {
+        window.scrollTo(0, 0);
+      } catch (_) {}
 
-    // Inicializar estado visible/oculto limpio en carga
-    setActiveView("pos", "", { scrollTop: false });
-
-    // Delegación segura para botones y enlaces que cambian de vista
-    document.addEventListener("click", (e) => {
-      const trigger = e.target.closest("[data-view]");
-      if (!trigger) return;
-      const view = trigger.getAttribute("data-view");
-      if (view !== "pos" && view !== "delivery") return;
-
-      const href = trigger.getAttribute("href");
-      if (trigger.tagName === "A") {
-        e.preventDefault();
-      }
-      setActiveView(view, href && href.startsWith("#") ? href : "");
-    });
-
-    document.getElementById("jumpToDeliveryBtn")?.addEventListener("click", () => setActiveView("delivery"));
-    document.getElementById("bannerToDeliveryBtn")?.addEventListener("click", () => setActiveView("delivery", "#setup-delivery"));
-    document.getElementById("backToPosBtn")?.addEventListener("click", () => setActiveView("pos"));
+      return false;
+    };
 
     // Pestañas de rubros en la vista del Sistema POS
     const usecases = {
