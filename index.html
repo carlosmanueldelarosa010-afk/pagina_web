@@ -64,7 +64,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 72px;
+      height: 74px;
       gap: 16px;
     }
 
@@ -76,16 +76,14 @@
       letter-spacing: -0.02em;
     }
 
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      color: #071018;
-      font-weight: 900;
-      font-size: 1rem;
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
+      background: #070b12;
     }
 
     .brand span small {
@@ -119,11 +117,16 @@
       font-size: 0.95rem;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .btn-primary {
@@ -135,6 +138,12 @@
       background: var(--bg-card);
       color: var(--text);
       border-color: var(--border);
+    }
+
+    .btn-whatsapp {
+      background: rgba(34, 197, 94, 0.15);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.35);
     }
 
     .btn-sm {
@@ -517,6 +526,13 @@
       border-color: var(--accent);
     }
 
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
     .form-feedback {
       display: none;
       padding: 12px 14px;
@@ -525,6 +541,12 @@
       border: 1px solid rgba(34, 197, 94, 0.35);
       color: #bbf7d0;
       font-size: 0.9rem;
+    }
+
+    .form-feedback.error {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fecaca;
     }
 
     footer {
@@ -540,6 +562,20 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
     }
 
     @media (max-width: 900px) {
@@ -568,7 +604,7 @@
   <header>
     <div class="container nav">
       <a href="#" class="brand">
-        <div class="brand-mark">BT</div>
+        <img src="mas-futurista-y-tecnologico.jpg" alt="Logo BTC - Breaking Technology Company" class="brand-logo" />
         <span>
           Breaking Technology
           <small>BreakPOS &amp; Soluciones Digitales</small>
@@ -917,8 +953,12 @@
               <textarea name="mensaje" rows="3" placeholder="Cuéntanos cómo operas hoy y qué te gustaría mejorar..."></textarea>
             </label>
 
-            <button type="submit" class="btn btn-primary">Enviar solicitud</button>
-            <div class="form-feedback" id="formFeedback"></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submitBtn">Enviar solicitud</button>
+              <button type="button" class="btn btn-whatsapp" id="whatsappBtn">Enviar por WhatsApp</button>
+            </div>
+
+            <div class="form-feedback" id="formFeedback" role="status"></div>
           </form>
         </div>
       </div>
@@ -927,8 +967,9 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>
-        <strong>Breaking Technology Company</strong> · Sistema POS &amp; Soluciones Tecnológicas
+      <div class="footer-brand">
+        <img src="mas-futurista-y-tecnologico.jpg" alt="Logo BTC" class="footer-logo" />
+        <span><strong>Breaking Technology Company</strong> · Sistema POS &amp; Soluciones Tecnológicas</span>
       </div>
       <div>
         <a href="#breakpos">BreakPOS</a> · <a href="#servicios">Servicios</a> · <a href="#contacto">Contacto</a>
@@ -937,6 +978,18 @@
   </footer>
 
   <script>
+    // =========================================================================
+    // CONFIGURACIÓN DE CONEXIÓN DEL FORMULARIO
+    // 1. Reemplaza LEAD_ENDPOINT con tu URL real (ej. Cloudflare Worker, API o webhook)
+    //    Déjalo vacío ("") para guardar localmente y usar WhatsApp mientras configuras el backend.
+    // 2. Reemplaza WHATSAPP_NUMBER con tu número en formato internacional sin "+" ni espacios.
+    // =========================================================================
+    const FORM_CONFIG = {
+      leadEndpoint: "", // Ej.: "https://tu-worker.tu-dominio.workers.dev/api/leads"
+      whatsappNumber: "18090000000",
+      localBackupKey: "btc_landing_leads_v1"
+    };
+
     const usecases = {
       restaurantes: {
         title: "Restaurantes y espacios de servicio a mesa",
@@ -1003,18 +1056,109 @@
     });
 
     const leadForm = document.getElementById("leadForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const whatsappBtn = document.getElementById("whatsappBtn");
     const formFeedback = document.getElementById("formFeedback");
 
-    leadForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const data = new FormData(leadForm);
-      const nombre = data.get("nombre");
-      const negocio = data.get("negocio");
-      const interes = data.get("interes");
-
+    function showFeedback(message, isError = false) {
       formFeedback.style.display = "block";
-      formFeedback.textContent = `Listo, ${nombre}: registramos tu solicitud para "${negocio}" (${interes}). Ya puedes conectar este formulario a tu endpoint, WhatsApp o webhook.`;
-      leadForm.reset();
+      formFeedback.classList.toggle("error", isError);
+      formFeedback.textContent = message;
+    }
+
+    function getLeadPayload() {
+      const formData = new FormData(leadForm);
+      return {
+        nombre: (formData.get("nombre") || "").toString().trim(),
+        negocio: (formData.get("negocio") || "").toString().trim(),
+        telefono: (formData.get("telefono") || "").toString().trim(),
+        rubro: (formData.get("rubro") || "").toString().trim(),
+        locales: (formData.get("locales") || "").toString().trim(),
+        interes: (formData.get("interes") || "").toString().trim(),
+        mensaje: (formData.get("mensaje") || "").toString().trim(),
+        origen: "landing-breakpos-btc",
+        fecha: new Date().toISOString()
+      };
+    }
+
+    function saveLocalLead(payload) {
+      try {
+        const existing = JSON.parse(localStorage.getItem(FORM_CONFIG.localBackupKey) || "[]");
+        existing.push(payload);
+        localStorage.setItem(FORM_CONFIG.localBackupKey, JSON.stringify(existing));
+      } catch (_) {
+        // Ignorar errores de almacenamiento si el navegador restringe localStorage
+      }
+    }
+
+    function buildWhatsAppText(payload) {
+      return [
+        "Hola Breaking Technology Company, quiero solicitar información:",
+        `• Nombre: ${payload.nombre || "No indicado"}`,
+        `• Negocio: ${payload.negocio || "No indicado"}`,
+        `• Teléfono: ${payload.telefono || "No indicado"}`,
+        `• Rubro: ${payload.rubro || "No indicado"}`,
+        `• Locales / cajas: ${payload.locales || "No indicado"}`,
+        `• Interés: ${payload.interes || "BreakPOS"}`,
+        payload.mensaje ? `• Detalles: ${payload.mensaje}` : ""
+      ]
+        .filter(Boolean)
+        .join("\n");
+    }
+
+    whatsappBtn.addEventListener("click", () => {
+      const payload = getLeadPayload();
+      const text = encodeURIComponent(buildWhatsAppText(payload));
+      const url = `https://wa.me/${FORM_CONFIG.whatsappNumber}?text=${text}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    leadForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = getLeadPayload();
+
+      if (!payload.nombre || !payload.negocio || !payload.telefono) {
+        showFeedback("Por favor completa al menos tu nombre, el nombre del negocio y un teléfono de contacto.", true);
+        return;
+      }
+
+      saveLocalLead(payload);
+
+      if (!FORM_CONFIG.leadEndpoint) {
+        showFeedback(
+          `Listo, ${payload.nombre}: guardamos tu solicitud para "${payload.negocio}" (${payload.interes}) en el respaldo local. También puedes enviarla al instante por WhatsApp o configurar FORM_CONFIG.leadEndpoint para enviarla a tu servidor.`
+        );
+        leadForm.reset();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando...";
+
+      try {
+        const response = await fetch(FORM_CONFIG.leadEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error(`Error HTTP ${response.status}`);
+        }
+
+        showFeedback(
+          `¡Gracias, ${payload.nombre}! Tu solicitud para "${payload.negocio}" fue enviada correctamente.`
+        );
+        leadForm.reset();
+      } catch (err) {
+        showFeedback(
+          `No se pudo enviar al servidor en este momento (${err.message}), pero guardamos tu solicitud localmente para no perderla.`,
+          true
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Enviar solicitud";
+      }
     });
   </script>
 </body>
