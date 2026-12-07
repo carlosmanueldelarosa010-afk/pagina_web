@@ -873,10 +873,10 @@
     <div class="container">
       <div class="view-bar" role="region" aria-label="Selector de sección principal">
         <div class="view-switcher">
-          <button type="button" class="view-btn active" id="btnViewPos" data-view="pos">
+          <button type="button" class="view-btn active" id="btnViewPos" data-view="pos" aria-pressed="true">
             Vista Principal · Sistema POS
           </button>
-          <button type="button" class="view-btn delivery-btn" id="btnViewDelivery" data-view="delivery">
+          <button type="button" class="view-btn delivery-btn" id="btnViewDelivery" data-view="delivery" aria-pressed="false">
             Área Aparte · PedidosYa y Uber Eats
           </button>
         </div>
@@ -1017,9 +1017,9 @@
           </div>
 
           <div class="tabs" role="tablist">
-            <button class="tab-btn active" data-tab="restaurantes">Restaurantes</button>
-            <button class="tab-btn" data-tab="fastfood">Cafeterías, Heladerías &amp; Fast Food</button>
-            <button class="tab-btn" data-tab="multisucursal">Multi-sucursal y Comercios</button>
+            <button type="button" class="tab-btn active" data-tab="restaurantes">Restaurantes</button>
+            <button type="button" class="tab-btn" data-tab="fastfood">Cafeterías, Heladerías &amp; Fast Food</button>
+            <button type="button" class="tab-btn" data-tab="multisucursal">Multi-sucursal y Comercios</button>
           </div>
 
           <div class="usecase-panel" id="usecasePanel">
@@ -1574,21 +1574,37 @@
     const btnViewDelivery = document.getElementById("btnViewDelivery");
     const viewNote = document.getElementById("viewNote");
 
-    function setActiveView(viewName, targetHash = "") {
+    function setActiveView(viewName, targetHash = "", options = {}) {
+      const shouldScrollTop = options.scrollTop !== false;
       const isDelivery = viewName === "delivery";
-      viewPosEl.classList.toggle("active-view", !isDelivery);
-      viewDeliveryEl.classList.toggle("active-view", isDelivery);
 
-      btnViewPos.classList.toggle("active", !isDelivery);
-      btnViewDelivery.classList.toggle("active", isDelivery);
+      if (viewPosEl) {
+        viewPosEl.classList.toggle("active-view", !isDelivery);
+        viewPosEl.hidden = isDelivery;
+      }
+      if (viewDeliveryEl) {
+        viewDeliveryEl.classList.toggle("active-view", isDelivery);
+        viewDeliveryEl.hidden = !isDelivery;
+      }
+
+      if (btnViewPos) {
+        btnViewPos.classList.toggle("active", !isDelivery);
+        btnViewPos.setAttribute("aria-pressed", String(!isDelivery));
+      }
+      if (btnViewDelivery) {
+        btnViewDelivery.classList.toggle("active", isDelivery);
+        btnViewDelivery.setAttribute("aria-pressed", String(isDelivery));
+      }
 
       document.querySelectorAll("header .nav-links a[data-view]").forEach((link) => {
         link.classList.toggle("active-link", link.dataset.view === viewName);
       });
 
-      viewNote.innerHTML = isDelivery
-        ? "Mostrando el área aparte de <strong>PedidosYa y Uber Eats</strong>: setup, proceso, paquetes mensuales y términos."
-        : "Mostrando la vista principal del <strong>Sistema POS</strong>. Cambia a <strong>PedidosYa y Uber Eats</strong> para ver sus precios y planes aparte.";
+      if (viewNote) {
+        viewNote.innerHTML = isDelivery
+          ? "Mostrando el área aparte de <strong>PedidosYa y Uber Eats</strong>: setup, proceso, paquetes mensuales y términos."
+          : "Mostrando la vista principal del <strong>Sistema POS</strong>. Cambia a <strong>PedidosYa y Uber Eats</strong> para ver sus precios y planes aparte.";
+      }
 
       if (targetHash) {
         const target = document.querySelector(targetHash);
@@ -1597,25 +1613,36 @@
           return;
         }
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (shouldScrollTop) {
+        try {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch (_) {
+          window.scrollTo(0, 0);
+        }
+      }
     }
 
-    btnViewPos.addEventListener("click", () => setActiveView("pos"));
-    btnViewDelivery.addEventListener("click", () => setActiveView("delivery"));
-    document.getElementById("jumpToDeliveryBtn").addEventListener("click", () => setActiveView("delivery"));
-    document.getElementById("bannerToDeliveryBtn").addEventListener("click", () => setActiveView("delivery", "#setup-delivery"));
-    document.getElementById("backToPosBtn").addEventListener("click", () => setActiveView("pos"));
+    // Inicializar estado visible/oculto limpio en carga
+    setActiveView("pos", "", { scrollTop: false });
 
-    document.querySelectorAll(".nav-view-trigger").forEach((el) => {
-      el.addEventListener("click", (e) => {
-        const view = el.dataset.view;
-        const href = el.getAttribute("href");
-        if (view) {
-          e.preventDefault();
-          setActiveView(view, href && href.startsWith("#") ? href : "");
-        }
-      });
+    // Delegación segura para botones y enlaces que cambian de vista
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-view]");
+      if (!trigger) return;
+      const view = trigger.getAttribute("data-view");
+      if (view !== "pos" && view !== "delivery") return;
+
+      const href = trigger.getAttribute("href");
+      if (trigger.tagName === "A") {
+        e.preventDefault();
+      }
+      setActiveView(view, href && href.startsWith("#") ? href : "");
     });
+
+    document.getElementById("jumpToDeliveryBtn")?.addEventListener("click", () => setActiveView("delivery"));
+    document.getElementById("bannerToDeliveryBtn")?.addEventListener("click", () => setActiveView("delivery", "#setup-delivery"));
+    document.getElementById("backToPosBtn")?.addEventListener("click", () => setActiveView("pos"));
 
     // Pestañas de rubros en la vista del Sistema POS
     const usecases = {
@@ -1663,6 +1690,7 @@
         btn.classList.add("active");
 
         const data = usecases[btn.dataset.tab];
+        if (!data) return;
         usecaseTitle.textContent = data.title;
         usecaseDesc.textContent = data.desc;
         usecaseCta.textContent = data.cta;
@@ -1677,10 +1705,10 @@
     document.querySelectorAll(".select-plan").forEach((button) => {
       button.addEventListener("click", () => {
         const plan = button.dataset.plan;
-        if ([...interesSelect.options].some((opt) => opt.value === plan)) {
+        if (interesSelect && [...interesSelect.options].some((opt) => opt.value === plan)) {
           interesSelect.value = plan;
         }
-        document.getElementById("contacto").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" });
       });
     });
 
@@ -1691,6 +1719,7 @@
     const formFeedback = document.getElementById("formFeedback");
 
     function showFeedback(message, isError = false) {
+      if (!formFeedback) return;
       formFeedback.style.display = "block";
       formFeedback.classList.toggle("error", isError);
       formFeedback.textContent = message;
@@ -1741,12 +1770,12 @@
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
-    whatsappBtn.addEventListener("click", () => {
+    whatsappBtn?.addEventListener("click", () => {
       const payload = getLeadPayload();
       openWhatsAppWithPayload(payload);
     });
 
-    leadForm.addEventListener("submit", async (e) => {
+    leadForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const payload = getLeadPayload();
 
