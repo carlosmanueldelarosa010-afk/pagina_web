@@ -84,6 +84,12 @@
       border: 1px solid rgba(56, 189, 248, 0.45);
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
       background: #070b12;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #7dd3fc;
     }
 
     .brand span small {
@@ -206,7 +212,6 @@
       color: var(--text-muted);
     }
 
-    /* Control de visibilidad explícito para evitar cualquier conflicto CSS o de sandbox */
     .view-section {
       display: none;
     }
@@ -215,7 +220,6 @@
       display: block !important;
     }
 
-    /* Modo "ver ambas áreas": permite inspeccionar POS y PedidosYa/Uber Eats juntos si el usuario lo activa */
     body.show-both-views #vista-pos,
     body.show-both-views #vista-delivery {
       display: block !important;
@@ -826,8 +830,14 @@
       width: 30px;
       height: 30px;
       border-radius: 8px;
-      object-fit: cover;
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.72rem;
+      color: #7dd3fc;
     }
 
     @media (max-width: 900px) {
@@ -852,12 +862,106 @@
       }
     }
   </style>
+  <script>
+    // Definido en <head> para que esté disponible antes de cualquier onclick en el DOM
+    window.btcSwitchView = function btcSwitchView(viewName, targetHash, event) {
+      if (event && typeof event.preventDefault === "function") {
+        event.preventDefault();
+      }
+
+      var viewPosEl = document.getElementById("vista-pos");
+      var viewDeliveryEl = document.getElementById("vista-delivery");
+      var btnViewPos = document.getElementById("btnViewPos");
+      var btnViewDelivery = document.getElementById("btnViewDelivery");
+      var btnViewBoth = document.getElementById("btnViewBoth");
+      var viewNote = document.getElementById("viewNote");
+
+      var mode = (viewName === "delivery" || viewName === "both") ? viewName : "pos";
+      var showBoth = (mode === "both");
+      var isDelivery = (mode === "delivery");
+
+      if (document.body) {
+        if (showBoth) {
+          document.body.classList.add("show-both-views");
+        } else {
+          document.body.classList.remove("show-both-views");
+        }
+      }
+
+      if (viewPosEl) {
+        var showPos = (!isDelivery || showBoth);
+        if (showPos) {
+          viewPosEl.classList.add("active-view");
+          viewPosEl.style.display = "block";
+        } else {
+          viewPosEl.classList.remove("active-view");
+          viewPosEl.style.display = "none";
+        }
+      }
+
+      if (viewDeliveryEl) {
+        var showDelivery = (isDelivery || showBoth);
+        if (showDelivery) {
+          viewDeliveryEl.classList.add("active-view");
+          viewDeliveryEl.style.display = "block";
+        } else {
+          viewDeliveryEl.classList.remove("active-view");
+          viewDeliveryEl.style.display = "none";
+        }
+      }
+
+      if (btnViewPos) {
+        btnViewPos.classList.toggle("active", mode === "pos");
+        btnViewPos.setAttribute("aria-pressed", mode === "pos" ? "true" : "false");
+      }
+
+      if (btnViewDelivery) {
+        btnViewDelivery.classList.toggle("active", mode === "delivery");
+        btnViewDelivery.setAttribute("aria-pressed", mode === "delivery" ? "true" : "false");
+      }
+
+      if (btnViewBoth) {
+        btnViewBoth.classList.toggle("active", mode === "both");
+        btnViewBoth.setAttribute("aria-pressed", mode === "both" ? "true" : "false");
+      }
+
+      var navLinks = document.querySelectorAll("header .nav-links a[data-view]");
+      for (var i = 0; i < navLinks.length; i++) {
+        var link = navLinks[i];
+        link.classList.toggle("active-link", link.getAttribute("data-view") === mode);
+      }
+
+      if (viewNote) {
+        if (mode === "both") {
+          viewNote.innerHTML = "Mostrando <strong>Sistema POS</strong> y <strong>PedidosYa y Uber Eats</strong> en una sola vista.";
+        } else if (isDelivery) {
+          viewNote.innerHTML = "Mostrando el área aparte de <strong>PedidosYa y Uber Eats</strong>: setup, proceso, paquetes mensuales y términos.";
+        } else {
+          viewNote.innerHTML = "Mostrando la vista principal del <strong>Sistema POS</strong>. Cambia a <strong>PedidosYa y Uber Eats</strong> para ver sus precios y planes aparte.";
+        }
+      }
+
+      if (targetHash) {
+        var target = document.querySelector(targetHash);
+        if (target && typeof target.scrollIntoView === "function") {
+          target.scrollIntoView({ behavior: "auto" });
+          return false;
+        }
+      }
+
+      try {
+        window.scrollTo(0, 0);
+      } catch (err) {}
+
+      return false;
+    };
+  </script>
 </head>
 <body>
   <header>
     <div class="container nav">
       <a href="#vista-pos" class="brand nav-view-trigger" data-view="pos" onclick="return btcSwitchView('pos', '', event);">
-        <img src="mas-futurista-y-tecnologico.jpg" alt="Logo BTC - Breaking Technology Company" class="brand-logo" />
+        <span class="brand-logo" aria-hidden="true">BTC</span>
         <span>
           Breaking Technology
           <small>BreakPOS &amp; Soluciones Digitales</small>
@@ -1555,7 +1659,7 @@
   <footer>
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="mas-futurista-y-tecnologico.jpg" alt="Logo BTC" class="footer-logo" />
+        <span class="footer-logo" aria-hidden="true">BTC</span>
         <span><strong>Breaking Technology Company</strong> · WhatsApp: (849) 545-8608</span>
       </div>
       <div>
@@ -1569,89 +1673,16 @@
 
   <script>
     // =========================================================================
-    // CONFIGURACIÓN DE CONEXIÓN DEL FORMULARIO
+    // CONFIGURACIÓN DE CONEXIÓN DEL FORMULARIO (ES5-compatible para visores web)
     // =========================================================================
-    const FORM_CONFIG = {
+    var FORM_CONFIG = {
       leadEndpoint: "",
       whatsappNumber: "18495458608",
       localBackupKey: "btc_landing_leads_v1"
     };
 
-    // Función global directa (inline onclick + addEventListener) para cambiar de vista sin depender de delegaciones
-    window.btcSwitchView = function btcSwitchView(viewName, targetHash = "", event = null) {
-      if (event && typeof event.preventDefault === "function") {
-        event.preventDefault();
-      }
-
-      const viewPosEl = document.getElementById("vista-pos");
-      const viewDeliveryEl = document.getElementById("vista-delivery");
-      const btnViewPos = document.getElementById("btnViewPos");
-      const btnViewDelivery = document.getElementById("btnViewDelivery");
-      const btnViewBoth = document.getElementById("btnViewBoth");
-      const viewNote = document.getElementById("viewNote");
-
-      const mode = viewName === "delivery" || viewName === "both" ? viewName : "pos";
-      const showBoth = mode === "both";
-      const isDelivery = mode === "delivery";
-
-      document.body.classList.toggle("show-both-views", showBoth);
-
-      if (viewPosEl) {
-        viewPosEl.classList.toggle("active-view", !isDelivery || showBoth);
-        viewPosEl.style.display = (!isDelivery || showBoth) ? "block" : "none";
-      }
-
-      if (viewDeliveryEl) {
-        viewDeliveryEl.classList.toggle("active-view", isDelivery || showBoth);
-        viewDeliveryEl.style.display = (isDelivery || showBoth) ? "block" : "none";
-      }
-
-      if (btnViewPos) {
-        btnViewPos.classList.toggle("active", mode === "pos");
-        btnViewPos.setAttribute("aria-pressed", String(mode === "pos"));
-      }
-
-      if (btnViewDelivery) {
-        btnViewDelivery.classList.toggle("active", mode === "delivery");
-        btnViewDelivery.setAttribute("aria-pressed", String(mode === "delivery"));
-      }
-
-      if (btnViewBoth) {
-        btnViewBoth.classList.toggle("active", mode === "both");
-        btnViewBoth.setAttribute("aria-pressed", String(mode === "both"));
-      }
-
-      document.querySelectorAll("header .nav-links a[data-view]").forEach((link) => {
-        link.classList.toggle("active-link", link.dataset.view === mode);
-      });
-
-      if (viewNote) {
-        if (mode === "both") {
-          viewNote.innerHTML = "Mostrando <strong>Sistema POS</strong> y <strong>PedidosYa y Uber Eats</strong> en una sola vista.";
-        } else if (isDelivery) {
-          viewNote.innerHTML = "Mostrando el área aparte de <strong>PedidosYa y Uber Eats</strong>: setup, proceso, paquetes mensuales y términos.";
-        } else {
-          viewNote.innerHTML = "Mostrando la vista principal del <strong>Sistema POS</strong>. Cambia a <strong>PedidosYa y Uber Eats</strong> para ver sus precios y planes aparte.";
-        }
-      }
-
-      if (targetHash) {
-        const target = document.querySelector(targetHash);
-        if (target) {
-          target.scrollIntoView({ behavior: "auto" });
-          return false;
-        }
-      }
-
-      try {
-        window.scrollTo(0, 0);
-      } catch (_) {}
-
-      return false;
-    };
-
     // Pestañas de rubros en la vista del Sistema POS
-    const usecases = {
+    var usecases = {
       restaurantes: {
         title: "Restaurantes y espacios de servicio a mesa",
         desc: "Coordina cuentas abiertas por mesa, modificadores de platos y bebidas, cierres de turno y reportes diarios sin frenar el ritmo en horas pico.",
@@ -1684,63 +1715,95 @@
       }
     };
 
-    const tabButtons = document.querySelectorAll(".tab-btn");
-    const usecaseTitle = document.getElementById("usecaseTitle");
-    const usecaseDesc = document.getElementById("usecaseDesc");
-    const usecaseCta = document.getElementById("usecaseCta");
-    const usecaseList = document.getElementById("usecaseList");
+    var tabButtons = document.querySelectorAll(".tab-btn");
+    var usecaseTitle = document.getElementById("usecaseTitle");
+    var usecaseDesc = document.getElementById("usecaseDesc");
+    var usecaseCta = document.getElementById("usecaseCta");
+    var usecaseList = document.getElementById("usecaseList");
 
-    tabButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        tabButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+    for (var t = 0; t < tabButtons.length; t++) {
+      tabButtons[t].addEventListener("click", function () {
+        for (var k = 0; k < tabButtons.length; k++) {
+          tabButtons[k].classList.remove("active");
+        }
+        this.classList.add("active");
 
-        const data = usecases[btn.dataset.tab];
+        var data = usecases[this.getAttribute("data-tab")];
         if (!data) return;
-        usecaseTitle.textContent = data.title;
-        usecaseDesc.textContent = data.desc;
-        usecaseCta.textContent = data.cta;
-        usecaseList.innerHTML = data.items
-          .map((item) => `<div class="highlight-item">${item}</div>`)
-          .join("");
+        if (usecaseTitle) usecaseTitle.textContent = data.title;
+        if (usecaseDesc) usecaseDesc.textContent = data.desc;
+        if (usecaseCta) usecaseCta.textContent = data.cta;
+        if (usecaseList) {
+          var htmlItems = "";
+          for (var m = 0; m < data.items.length; m++) {
+            htmlItems += '<div class="highlight-item">' + data.items[m] + "</div>";
+          }
+          usecaseList.innerHTML = htmlItems;
+        }
       });
-    });
+    }
 
     // Selección de plan o paquete y desplazamiento al formulario
-    const interesSelect = document.getElementById("interesSelect");
-    document.querySelectorAll(".select-plan").forEach((button) => {
-      button.addEventListener("click", () => {
-        const plan = button.dataset.plan;
-        if (interesSelect && [...interesSelect.options].some((opt) => opt.value === plan)) {
-          interesSelect.value = plan;
+    var interesSelect = document.getElementById("interesSelect");
+    var planButtons = document.querySelectorAll(".select-plan");
+    for (var p = 0; p < planButtons.length; p++) {
+      planButtons[p].addEventListener("click", function () {
+        var plan = this.getAttribute("data-plan");
+        if (interesSelect) {
+          for (var o = 0; o < interesSelect.options.length; o++) {
+            if (interesSelect.options[o].value === plan) {
+              interesSelect.value = plan;
+              break;
+            }
+          }
         }
-        document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" });
+        var contactEl = document.getElementById("contacto");
+        if (contactEl && typeof contactEl.scrollIntoView === "function") {
+          contactEl.scrollIntoView({ behavior: "smooth" });
+        }
       });
-    });
+    }
 
     // Envío del formulario y conexión a WhatsApp
-    const leadForm = document.getElementById("leadForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const whatsappBtn = document.getElementById("whatsappBtn");
-    const formFeedback = document.getElementById("formFeedback");
+    var leadForm = document.getElementById("leadForm");
+    var submitBtn = document.getElementById("submitBtn");
+    var whatsappBtn = document.getElementById("whatsappBtn");
+    var formFeedback = document.getElementById("formFeedback");
 
-    function showFeedback(message, isError = false) {
+    function showFeedback(message, isError) {
       if (!formFeedback) return;
       formFeedback.style.display = "block";
-      formFeedback.classList.toggle("error", isError);
+      if (isError) {
+        formFeedback.classList.add("error");
+      } else {
+        formFeedback.classList.remove("error");
+      }
       formFeedback.textContent = message;
     }
 
     function getLeadPayload() {
-      const formData = new FormData(leadForm);
+      if (!leadForm) {
+        return {
+          nombre: "",
+          negocio: "",
+          telefono: "",
+          rubro: "",
+          locales: "",
+          interes: "",
+          mensaje: "",
+          origen: "landing-breakpos-btc",
+          fecha: new Date().toISOString()
+        };
+      }
+      var formData = new FormData(leadForm);
       return {
-        nombre: (formData.get("nombre") || "").toString().trim(),
-        negocio: (formData.get("negocio") || "").toString().trim(),
-        telefono: (formData.get("telefono") || "").toString().trim(),
-        rubro: (formData.get("rubro") || "").toString().trim(),
-        locales: (formData.get("locales") || "").toString().trim(),
-        interes: (formData.get("interes") || "").toString().trim(),
-        mensaje: (formData.get("mensaje") || "").toString().trim(),
+        nombre: String(formData.get("nombre") || "").trim(),
+        negocio: String(formData.get("negocio") || "").trim(),
+        telefono: String(formData.get("telefono") || "").trim(),
+        rubro: String(formData.get("rubro") || "").trim(),
+        locales: String(formData.get("locales") || "").trim(),
+        interes: String(formData.get("interes") || "").trim(),
+        mensaje: String(formData.get("mensaje") || "").trim(),
         origen: "landing-breakpos-btc",
         fecha: new Date().toISOString()
       };
@@ -1748,88 +1811,94 @@
 
     function saveLocalLead(payload) {
       try {
-        const existing = JSON.parse(localStorage.getItem(FORM_CONFIG.localBackupKey) || "[]");
+        var existing = JSON.parse(localStorage.getItem(FORM_CONFIG.localBackupKey) || "[]");
         existing.push(payload);
         localStorage.setItem(FORM_CONFIG.localBackupKey, JSON.stringify(existing));
-      } catch (_) {}
+      } catch (err) {}
     }
 
     function buildWhatsAppText(payload) {
-      return [
+      var lines = [
         "Hola Breaking Technology Company, quiero solicitar información:",
-        `• Nombre: ${payload.nombre || "No indicado"}`,
-        `• Negocio: ${payload.negocio || "No indicado"}`,
-        `• Teléfono: ${payload.telefono || "No indicado"}`,
-        `• Rubro: ${payload.rubro || "No indicado"}`,
-        `• Locales / cajas: ${payload.locales || "No indicado"}`,
-        `• Plan / Paquete: ${payload.interes || "BreakPOS"}`,
-        payload.mensaje ? `• Detalles: ${payload.mensaje}` : ""
-      ]
-        .filter(Boolean)
-        .join("
+        "• Nombre: " + (payload.nombre || "No indicado"),
+        "• Negocio: " + (payload.negocio || "No indicado"),
+        "• Teléfono: " + (payload.telefono || "No indicado"),
+        "• Rubro: " + (payload.rubro || "No indicado"),
+        "• Locales / cajas: " + (payload.locales || "No indicado"),
+        "• Plan / Paquete: " + (payload.interes || "BreakPOS")
+      ];
+      if (payload.mensaje) {
+        lines.push("• Detalles: " + payload.mensaje);
+      }
+      return lines.join("
 ");
     }
 
     function openWhatsAppWithPayload(payload) {
-      const text = encodeURIComponent(buildWhatsAppText(payload));
-      const url = `https://wa.me/${FORM_CONFIG.whatsappNumber}?text=${text}`;
+      var text = encodeURIComponent(buildWhatsAppText(payload));
+      var url = "https://wa.me/" + FORM_CONFIG.whatsappNumber + "?text=" + text;
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
-    whatsappBtn?.addEventListener("click", () => {
-      const payload = getLeadPayload();
-      openWhatsAppWithPayload(payload);
-    });
+    if (whatsappBtn) {
+      whatsappBtn.addEventListener("click", function () {
+        openWhatsAppWithPayload(getLeadPayload());
+      });
+    }
 
-    leadForm?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const payload = getLeadPayload();
+    if (leadForm) {
+      leadForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var payload = getLeadPayload();
 
-      if (!payload.nombre || !payload.negocio || !payload.telefono) {
-        showFeedback("Por favor completa al menos tu nombre, el nombre del negocio y un teléfono de contacto.", true);
-        return;
-      }
+        if (!payload.nombre || !payload.negocio || !payload.telefono) {
+          showFeedback("Por favor completa al menos tu nombre, el nombre del negocio y un teléfono de contacto.", true);
+          return;
+        }
 
-      saveLocalLead(payload);
+        saveLocalLead(payload);
 
-      if (!FORM_CONFIG.leadEndpoint) {
-        openWhatsAppWithPayload(payload);
-        showFeedback(
-          `Listo, ${payload.nombre}: guardamos tu solicitud para "${payload.negocio}" (${payload.interes}) y abrimos WhatsApp hacia el (849) 545-8608 con el mensaje listo.`
-        );
-        leadForm.reset();
-        return;
-      }
+        if (!FORM_CONFIG.leadEndpoint) {
+          openWhatsAppWithPayload(payload);
+          showFeedback(
+            "Listo, " + payload.nombre + ': guardamos tu solicitud para "' + payload.negocio + '" (' + payload.interes + ") y abrimos WhatsApp hacia el (849) 545-8608 con el mensaje listo."
+          );
+          leadForm.reset();
+          return;
+        }
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Enviando...";
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Enviando...";
+        }
 
-      try {
-        const response = await fetch(FORM_CONFIG.leadEndpoint, {
+        fetch(FORM_CONFIG.leadEndpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
-        });
-
-        if (!response.ok) {
-          throw new Error(`Error HTTP ${response.status}`);
-        }
-
-        showFeedback(
-          `¡Gracias, ${payload.nombre}! Tu solicitud para "${payload.negocio}" fue enviada correctamente.`
-        );
-        leadForm.reset();
-      } catch (err) {
-        openWhatsAppWithPayload(payload);
-        showFeedback(
-          `No se pudo enviar al servidor en este momento (${err.message}), pero guardamos tu solicitud localmente y preparamos el envío por WhatsApp.`,
-          true
-        );
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Enviar solicitud";
-      }
-    });
+        })
+          .then(function (response) {
+            if (!response.ok) {
+              throw new Error("Error HTTP " + response.status);
+            }
+            showFeedback("¡Gracias, " + payload.nombre + '! Tu solicitud para "' + payload.negocio + '" fue enviada correctamente.');
+            leadForm.reset();
+          })
+          .catch(function (err) {
+            openWhatsAppWithPayload(payload);
+            showFeedback(
+              "No se pudo enviar al servidor en este momento (" + err.message + "), pero guardamos tu solicitud localmente y preparamos el envío por WhatsApp.",
+              true
+            );
+          })
+          .finally(function () {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "Enviar solicitud";
+            }
+          });
+      });
+    }
   </script>
 </body>
 </html>
