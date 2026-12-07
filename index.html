@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Breaking Technology Company | BreakPOS y Soluciones Tecnológicas</title>
+  <title>Breaking Technology Company | BreakPOS y Soluciones de Software</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --bg-elevated: #121826;
-      --bg-card: #161e2e;
-      --text: #f3f6fb;
+      --bg: #090d16;
+      --bg-elevated: #101726;
+      --bg-card: #141d2e;
+      --text: #f4f7fc;
       --text-muted: #9aa7bd;
       --accent: #38bdf8;
       --accent-2: #22c55e;
-      --border: rgba(255, 255, 255, 0.09);
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      --border: rgba(255, 255, 255, 0.085);
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.38);
       --radius: 16px;
       --max-w: 1180px;
     }
@@ -31,11 +31,12 @@
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 35%),
-                  radial-gradient(circle at 15% 20%, rgba(34, 197, 94, 0.08), transparent 30%),
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 36%),
+                  radial-gradient(circle at 14% 18%, rgba(34, 197, 94, 0.08), transparent 32%),
                   var(--bg);
       color: var(--text);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
@@ -50,13 +51,13 @@
       padding: 0 20px;
     }
 
-    /* Header */
+    /* Header limpio y fácil de navegar */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
       backdrop-filter: blur(14px);
-      background: rgba(11, 15, 23, 0.82);
+      background: rgba(9, 13, 22, 0.86);
       border-bottom: 1px solid var(--border);
     }
 
@@ -74,21 +75,21 @@
       gap: 12px;
       font-weight: 700;
       letter-spacing: -0.02em;
+      flex-shrink: 0;
     }
 
     .brand-logo {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
-      object-fit: cover;
       border: 1px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
       background: #070b12;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #7dd3fc;
     }
 
@@ -108,9 +109,28 @@
       color: var(--text-muted);
     }
 
+    .nav-links a {
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
     .nav-links a:hover,
     .nav-links a.active-link {
       color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     .btn {
@@ -121,10 +141,11 @@
       padding: 12px 20px;
       border-radius: 12px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       border: 1px solid transparent;
       cursor: pointer;
       transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+      white-space: nowrap;
     }
 
     .btn:hover:not(:disabled) {
@@ -160,13 +181,13 @@
 
     .btn-sm {
       padding: 9px 14px;
-      font-size: 0.875rem;
+      font-size: 0.86rem;
       border-radius: 10px;
     }
 
-    /* Selector de vista */
+    /* Barra de navegación rápida entre vistas */
     .view-bar {
-      margin-top: 22px;
+      margin-top: 20px;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -185,14 +206,15 @@
     }
 
     .view-btn {
-      padding: 9px 15px;
+      padding: 9px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text-muted);
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
 
     .view-btn.active {
@@ -227,13 +249,13 @@
 
     /* Hero */
     .hero {
-      padding: 52px 0 44px;
+      padding: 50px 0 42px;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
-      gap: 36px;
+      gap: 34px;
       align-items: center;
     }
 
@@ -246,7 +268,7 @@
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.28);
       color: #7dd3fc;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       margin-bottom: 18px;
     }
@@ -258,7 +280,7 @@
     }
 
     h1 {
-      font-size: clamp(2.15rem, 4.4vw, 3.4rem);
+      font-size: clamp(2.1rem, 4.3vw, 3.3rem);
       line-height: 1.12;
       letter-spacing: -0.03em;
       margin-bottom: 18px;
@@ -271,17 +293,17 @@
     }
 
     .hero p {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: var(--text-muted);
       max-width: 62ch;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 30px;
+      gap: 12px;
+      margin-bottom: 28px;
     }
 
     .hero-metrics {
@@ -299,7 +321,7 @@
 
     .metric strong {
       display: block;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--text);
     }
 
@@ -310,7 +332,7 @@
 
     /* Preview Panel */
     .preview-card {
-      background: linear-gradient(180deg, rgba(22, 30, 46, 0.96), rgba(14, 20, 32, 0.98));
+      background: linear-gradient(180deg, rgba(20, 29, 46, 0.96), rgba(13, 19, 31, 0.98));
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 22px;
@@ -370,7 +392,7 @@
     }
 
     .mini-box strong {
-      font-size: 1.03rem;
+      font-size: 1rem;
       margin-top: 4px;
       display: block;
     }
@@ -402,18 +424,18 @@
 
     /* Sections */
     section {
-      padding: 52px 0;
+      padding: 50px 0;
     }
 
     .section-head {
-      max-width: 70ch;
-      margin-bottom: 30px;
+      max-width: 72ch;
+      margin-bottom: 28px;
     }
 
     .section-head span {
       color: var(--accent);
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       display: block;
@@ -425,13 +447,19 @@
     }
 
     h2 {
-      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
       letter-spacing: -0.025em;
       margin-bottom: 10px;
     }
 
     .section-head p {
       color: var(--text-muted);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
     }
 
     .grid-3 {
@@ -464,7 +492,7 @@
     .card-tag {
       display: inline-block;
       align-self: flex-start;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--accent);
       background: rgba(56, 189, 248, 0.1);
@@ -479,12 +507,12 @@
     }
 
     .card h3 {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       margin-bottom: 8px;
     }
 
     .price-line {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 800;
       color: var(--text);
       margin-bottom: 10px;
@@ -499,7 +527,7 @@
 
     .card p {
       color: var(--text-muted);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       margin-bottom: 14px;
     }
 
@@ -630,7 +658,7 @@
     }
 
     .usecase-panel h3 {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       margin-bottom: 10px;
     }
 
@@ -691,7 +719,7 @@
     .faq-list {
       display: grid;
       gap: 12px;
-      max-width: 900px;
+      max-width: 920px;
     }
 
     details.faq-item {
@@ -737,7 +765,7 @@
       font-size: 0.92rem;
     }
 
-    /* Contact / Lead Form */
+    /* Contact / Support Form */
     .contact-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -845,6 +873,12 @@
       color: #7dd3fc;
     }
 
+    @media (max-width: 1080px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 980px) {
       .hero-grid,
       .grid-3,
@@ -855,12 +889,33 @@
         grid-template-columns: 1fr;
       }
 
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
       .nav-links {
         display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: rgba(9, 13, 22, 0.98);
+        border-bottom: 1px solid var(--border);
+        padding: 16px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .nav-links.open {
+        display: flex;
       }
     }
 
     @media (max-width: 600px) {
+      .grid-4,
       .hero-metrics,
       .form-row {
         grid-template-columns: 1fr;
@@ -868,7 +923,6 @@
     }
   </style>
   <script>
-    // Definido en <head> para que esté disponible antes de cualquier onclick en el DOM
     window.btcSwitchView = function btcSwitchView(viewName, targetHash, event) {
       if (event && typeof event.preventDefault === "function") {
         event.preventDefault();
@@ -880,6 +934,11 @@
       var btnViewDelivery = document.getElementById("btnViewDelivery");
       var btnViewBoth = document.getElementById("btnViewBoth");
       var viewNote = document.getElementById("viewNote");
+      var navLinksMenu = document.getElementById("navLinksMenu");
+
+      if (navLinksMenu) {
+        navLinksMenu.classList.remove("open");
+      }
 
       var mode = (viewName === "delivery" || viewName === "both") ? viewName : "pos";
       var showBoth = (mode === "both");
@@ -942,7 +1001,7 @@
         } else if (isDelivery) {
           viewNote.innerHTML = "Mostrando el área aparte de <strong>PedidosYa y Uber Eats</strong>: setup, proceso, paquetes mensuales y términos.";
         } else {
-          viewNote.innerHTML = "Mostrando la vista principal del <strong>Sistema POS</strong>. Cambia a <strong>PedidosYa y Uber Eats</strong> para ver sus precios y planes aparte.";
+          viewNote.innerHTML = "Mostrando la vista principal del <strong>Sistema POS</strong>, servicios digitales, Nosotros, FAQ y Soporte.";
         }
       }
 
@@ -960,6 +1019,13 @@
 
       return false;
     };
+
+    window.btcToggleMenu = function btcToggleMenu() {
+      var navLinksMenu = document.getElementById("navLinksMenu");
+      if (navLinksMenu) {
+        navLinksMenu.classList.toggle("open");
+      }
+    };
   </script>
 </head>
 <body>
@@ -969,16 +1035,21 @@
         <span class="brand-logo" aria-hidden="true">BTC</span>
         <span>
           Breaking Technology
-          <small>BreakPOS &amp; Soluciones Digitales</small>
+          <small>BreakPOS &amp; Soluciones de Software</small>
         </span>
       </a>
 
-      <nav class="nav-links">
+      <button type="button" class="menu-toggle" id="menuToggleBtn" onclick="btcToggleMenu();" aria-label="Abrir menú de navegación">
+        Menú
+      </button>
+
+      <nav class="nav-links" id="navLinksMenu">
         <a href="#vista-pos" class="nav-view-trigger active-link" data-view="pos" onclick="return btcSwitchView('pos', '', event);">Sistema POS</a>
+        <a href="#servicios-digitales">Servicios</a>
         <a href="#nosotros">Nosotros</a>
         <a href="#faq">FAQ POS</a>
         <a href="#soporte">Soporte</a>
-        <a href="#vista-delivery" class="nav-view-trigger" data-view="delivery" onclick="return btcSwitchView('delivery', '', event);">PedidosYa y Uber Eats</a>
+        <a href="#vista-delivery" class="nav-view-trigger" data-view="delivery" onclick="return btcSwitchView('delivery', '', event);">Delivery</a>
       </nav>
 
       <a href="#contacto" class="btn btn-primary btn-sm">Solicitar demo</a>
@@ -986,7 +1057,7 @@
   </header>
 
   <main>
-    <!-- Selector de área: Vista principal enfocada en Sistema POS vs. Área aparte de PedidosYa y Uber Eats -->
+    <!-- Selector de área: Vista principal (POS + Servicios + Nosotros + FAQ + Soporte) vs. Área aparte de Delivery -->
     <div class="container">
       <div class="view-bar" role="region" aria-label="Selector de sección principal">
         <div class="view-switcher">
@@ -1001,7 +1072,7 @@
           </button>
         </div>
         <span class="view-note" id="viewNote">
-          Mostrando el sistema BreakPOS y sus planes. Cambia a <strong>PedidosYa y Uber Eats</strong> para ver sus precios, proceso y paquetes aparte.
+          Mostrando la vista principal del <strong>Sistema POS</strong>, servicios digitales, Nosotros, FAQ y Soporte.
         </span>
       </div>
     </div>
@@ -1014,19 +1085,20 @@
       <section class="hero">
         <div class="container hero-grid">
           <div>
-            <div class="badge">Vista Principal · BreakPOS by Breaking Technology Company</div>
+            <div class="badge">Breaking Technology Company · BreakPOS &amp; Desarrollo</div>
             <h1>
-              Controla tu operación en caja y mesas con <span class="gradient-text">BreakPOS</span>
+              Controla tu operación con <span class="gradient-text">BreakPOS</span> y soluciones a medida
             </h1>
             <p>
-              La vista principal está dedicada al sistema de punto de venta <strong>BreakPOS</strong>: ventas ágiles,
-              cuentas por mesa, control de turnos, arqueo de caja, comprobantes fiscales, inventario y gestión
-              multi-sucursal.
+              Sistema de punto de venta <strong>BreakPOS</strong> para ventas ágiles, mesas, turnos, arqueo de caja y
+              comprobantes fiscales, junto con desarrollo de <strong>páginas web</strong>, <strong>aplicaciones web</strong>,
+              <strong>sistemas</strong> y <strong>bots automatizados</strong>.
             </p>
             <div class="hero-actions">
-              <a href="#planes-pos" class="btn btn-primary">Ver planes de BreakPOS</a>
+              <a href="#planes-pos" class="btn btn-primary">Ver planes POS</a>
+              <a href="#servicios-digitales" class="btn btn-secondary">Ver servicios de desarrollo</a>
               <button type="button" class="btn btn-whatsapp" id="jumpToDeliveryBtn" onclick="return btcSwitchView('delivery', '', event);">
-                Ver área de PedidosYa y Uber Eats
+                PedidosYa y Uber Eats
               </button>
             </div>
             <div class="hero-metrics">
@@ -1035,29 +1107,29 @@
                 <span>Cobro rápido y cuentas abiertas</span>
               </div>
               <div class="metric">
-                <strong>Turnos y Fiscal</strong>
-                <span>Arqueo, cierres y reportes</span>
+                <strong>Web, Apps y Bots</strong>
+                <span>Soluciones y automatización</span>
               </div>
               <div class="metric">
-                <strong>Multi-sucursal</strong>
-                <span>Locales, usuarios y respaldos</span>
+                <strong>Sistemas a Medida</strong>
+                <span>Control, reportes y escalabilidad</span>
               </div>
             </div>
           </div>
 
-          <aside class="preview-card" aria-label="Vista general del sistema BreakPOS">
+          <aside class="preview-card" aria-label="Vista general del sistema BreakPOS y servicios">
             <div class="preview-top">
               <div class="dots"><i></i><i></i><i></i></div>
-              <span class="status-pill">BreakPOS · Sistema POS</span>
+              <span class="status-pill">BreakPOS · Soluciones</span>
             </div>
             <div class="mini-stats">
               <div class="mini-box">
                 <small>Punto de venta</small>
-                <strong>Caja, Mesas y Órdenes</strong>
+                <strong>Caja, Mesas y Turnos</strong>
               </div>
               <div class="mini-box">
-                <small>Control diario</small>
-                <strong>Turnos y Arqueo</strong>
+                <small>Desarrollo y automatización</small>
+                <strong>Web, Apps y Bots</strong>
               </div>
             </div>
             <ul class="preview-list">
@@ -1066,12 +1138,12 @@
                 <strong>E31 / E32 / 606-608</strong>
               </li>
               <li>
-                <span>Administración de locales</span>
-                <strong>Sucursales y Cajas</strong>
+                <span>Plataformas y software</span>
+                <strong>Web, App Web y Sistemas</strong>
               </li>
               <li>
-                <span>Control operativo</span>
-                <strong>Inventario y Auditoría</strong>
+                <span>Flujos automáticos</span>
+                <strong>Bots 24/7 y Notificaciones</strong>
               </li>
             </ul>
           </aside>
@@ -1122,6 +1194,88 @@
                 <li>Seguimiento de inventario y alertas clave</li>
                 <li>Respaldos y sincronización de datos</li>
               </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SERVICIOS DISPONIBLES: PÁGINAS WEB, APPS WEB, SISTEMAS Y BOTS        -->
+      <!-- ===================================================================== -->
+      <section id="servicios-digitales">
+        <div class="container">
+          <div class="section-head">
+            <span>Servicios tecnológicos</span>
+            <h2>Creación de páginas web, aplicaciones web, sistemas y bots automatizados</h2>
+            <p>
+              Además de BreakPOS, desarrollamos plataformas digitales a la medida para captar clientes, optimizar
+              procesos internos y automatizar tareas repetitivas.
+            </p>
+          </div>
+
+          <div class="grid-4">
+            <article class="card">
+              <span class="card-tag">Presencia digital</span>
+              <h3>Creación de páginas web</h3>
+              <p>Sitios web modernos, rápidos y adaptados a móvil para presentar tu marca, servicios y captar prospectos.</p>
+              <ul>
+                <li>Diseño adaptable a celular y escritorio</li>
+                <li>Estructura clara para conversión y contacto</li>
+                <li>Carga rápida y optimización base</li>
+              </ul>
+              <div class="plan-footer">
+                <button type="button" class="btn btn-secondary btn-sm select-plan" data-plan="Creación de Página Web">
+                  Solicitar página web
+                </button>
+              </div>
+            </article>
+
+            <article class="card">
+              <span class="card-tag">Plataformas interactivas</span>
+              <h3>Creación de aplicaciones web</h3>
+              <p>Aplicaciones web accesibles desde el navegador con paneles, flujos de usuario y bases de datos.</p>
+              <ul>
+                <li>Interfaces ágiles para clientes o equipos</li>
+                <li>Gestión de datos, usuarios y estados</li>
+                <li>Arquitectura lista para escalar</li>
+              </ul>
+              <div class="plan-footer">
+                <button type="button" class="btn btn-secondary btn-sm select-plan" data-plan="Creación de Aplicación Web">
+                  Solicitar aplicación web
+                </button>
+              </div>
+            </article>
+
+            <article class="card">
+              <span class="card-tag">Gestión empresarial</span>
+              <h3>Desarrollo de sistemas</h3>
+              <p>Sistemas administrativos y operativos diseñados según los flujos reales de tu empresa o negocio.</p>
+              <ul>
+                <li>Control de operaciones, inventarios y reportes</li>
+                <li>Roles, permisos y trazabilidad de registros</li>
+                <li>Integración con procesos existentes</li>
+              </ul>
+              <div class="plan-footer">
+                <button type="button" class="btn btn-secondary btn-sm select-plan" data-plan="Desarrollo de Sistema a Medida">
+                  Solicitar sistema
+                </button>
+              </div>
+            </article>
+
+            <article class="card">
+              <span class="card-tag">Automatización</span>
+              <h3>Creación de bots automatizados</h3>
+              <p>Bots para atención, respuestas rápidas, registros, alertas y automatización de flujos en mensajería o web.</p>
+              <ul>
+                <li>Respuestas automáticas y menús interactivos</li>
+                <li>Captura de datos y notificaciones en tiempo real</li>
+                <li>Reducción de tareas manuales repetitivas</li>
+              </ul>
+              <div class="plan-footer">
+                <button type="button" class="btn btn-secondary btn-sm select-plan" data-plan="Creación de Bot Automatizado">
+                  Solicitar bot automatizado
+                </button>
+              </div>
             </article>
           </div>
         </div>
@@ -1553,8 +1707,8 @@
             <span class="card-tag">Enfoque</span>
             <h3>Software hecho para la operación real</h3>
             <p>
-              Diseñamos BreakPOS pensando en los tiempos reales de caja, salón y cierre de turno, evitando flujos
-              lentos o pantallas confusas en horas de alta demanda.
+              Diseñamos BreakPOS y nuestros desarrollos pensando en los tiempos reales de caja, salón, atención y
+              cierre, evitando flujos lentos o pantallas confusas.
             </p>
             <ul>
               <li>Interfaz clara para cajeros, encargados y gerencia</li>
@@ -1582,7 +1736,7 @@
             <h3>Crecimiento continuo de tu negocio</h3>
             <p>
               Acompañamos tanto a un primer local que inicia su control de caja como a marcas que expanden sus
-              sucursales y canales de venta.
+              sucursales, canales digitales y automatizaciones.
             </p>
             <ul>
               <li>Planes adaptados al tamaño de cada operación</li>
@@ -1659,10 +1813,10 @@
       <div class="container">
         <div class="section-head">
           <span>Soporte</span>
-          <h2>Centro de soporte de BreakPOS</h2>
+          <h2>Centro de soporte</h2>
           <p>
-            ¿Tienes dudas técnicas, consultas de configuración o necesitas ayuda con tu sistema POS? Escríbenos aquí y
-            enviaremos tu consulta directamente a nuestro equipo.
+            ¿Tienes dudas técnicas, consultas de configuración o necesitas ayuda con tu sistema POS o servicios?
+            Escríbenos aquí y enviaremos tu consulta directamente a nuestro equipo.
           </p>
         </div>
 
@@ -1705,14 +1859,14 @@
                   <option value="Turnos, caja o arqueo">Turnos, caja o arqueo</option>
                   <option value="Mesas, modificadores o catálogo">Mesas, modificadores o catálogo</option>
                   <option value="Comprobantes y reportes fiscales">Comprobantes y reportes fiscales</option>
-                  <option value="Multi-sucursal, usuarios o respaldos">Multi-sucursal, usuarios o respaldos</option>
+                  <option value="Páginas web, apps, sistemas o bots">Páginas web, apps, sistemas o bots</option>
                 </select>
               </label>
             </div>
 
             <label>
               Escribe tu duda o pregunta
-              <textarea name="soporte_pregunta" rows="4" placeholder="Describe tu pregunta o lo que necesitas revisar en el sistema POS..." required></textarea>
+              <textarea name="soporte_pregunta" rows="4" placeholder="Describe tu pregunta o lo que necesitas revisar..." required></textarea>
             </label>
 
             <div class="form-actions">
@@ -1736,14 +1890,14 @@
             <span class="card-tag" style="margin-bottom: 12px;">Solicitudes</span>
             <h2>Solicita una demo o cotización</h2>
             <p style="color: var(--text-muted); margin: 12px 0 18px;">
-              Elige el plan del sistema POS o el servicio/paquete de PedidosYa y Uber Eats. Al presionar
-              <strong>Enviar solicitud</strong>, tu pedido de información se envía automáticamente por WhatsApp sin que
-              tengas que abrir ni buscar un chat manualmente.
+              Elige el plan del sistema POS, un servicio de desarrollo (páginas web, aplicaciones web, sistemas o bots)
+              o un paquete de PedidosYa y Uber Eats. Al presionar <strong>Enviar solicitud</strong>, tu pedido se envía
+              automáticamente por WhatsApp sin que tengas que ir al chat.
             </p>
             <ul class="card" style="padding: 18px; display: grid; gap: 10px; list-style: none; font-size: 0.9rem; color: #cbd5e1;">
-              <li>• Planes de BreakPOS y área aparte de PedidosYa y Uber Eats</li>
-              <li>• Envío automático al WhatsApp de atención al tocar Enviar solicitud</li>
-              <li>• Atención directa de Breaking Technology Company</li>
+              <li>• BreakPOS, páginas web, apps web, sistemas y bots</li>
+              <li>• Área aparte para PedidosYa y Uber Eats</li>
+              <li>• Envío automático al tocar Enviar solicitud</li>
             </ul>
           </div>
 
@@ -1770,23 +1924,29 @@
                   <option value="Restaurante">Restaurante</option>
                   <option value="Cafetería / Heladería / Fast Food">Cafetería / Heladería / Fast Food</option>
                   <option value="Colmado / Comercio / Tienda">Colmado / Comercio / Tienda</option>
-                  <option value="Multi-sucursal / Otro">Multi-sucursal / Otro</option>
+                  <option value="Empresa / Emprendimiento / Otro">Empresa / Emprendimiento / Otro</option>
                 </select>
               </label>
             </div>
 
             <div class="form-row">
               <label>
-                Cantidad de locales / cajas
-                <input type="text" name="locales" placeholder="Ej. 1 local, 2 cajas" />
+                Cantidad de locales / cajas o alcance
+                <input type="text" name="locales" placeholder="Ej. 1 local, 2 cajas o proyecto web" />
               </label>
               <label>
-                Plan o paquete de interés
+                Plan, servicio o paquete de interés
                 <select name="interes" id="interesSelect">
                   <optgroup label="Sistema POS (Vista principal)">
                     <option value="POS Básico (1 Local)">POS Básico (1 Local)</option>
                     <option value="POS Pro">POS Pro</option>
                     <option value="POS Multi-Sucursal">POS Multi-Sucursal</option>
+                  </optgroup>
+                  <optgroup label="Servicios Digitales y Desarrollo">
+                    <option value="Creación de Página Web">Creación de Página Web</option>
+                    <option value="Creación de Aplicación Web">Creación de Aplicación Web</option>
+                    <option value="Desarrollo de Sistema a Medida">Desarrollo de Sistema a Medida</option>
+                    <option value="Creación de Bot Automatizado">Creación de Bot Automatizado</option>
                   </optgroup>
                   <optgroup label="PedidosYa y Uber Eats · Setup (Área aparte)">
                     <option value="Registro Estándar en Apps (DOP $10,000)">Registro Estándar en Apps (DOP $10,000)</option>
@@ -1803,7 +1963,7 @@
 
             <label>
               Detalles o requerimientos
-              <textarea name="mensaje" rows="3" placeholder="Indícanos si buscas el sistema POS, alta en PedidosYa/Uber Eats, paquete mensual o ambos..."></textarea>
+              <textarea name="mensaje" rows="3" placeholder="Cuéntanos qué necesitas: BreakPOS, página web, aplicación web, sistema, bot o PedidosYa/Uber Eats..."></textarea>
             </label>
 
             <div class="form-actions">
@@ -1826,10 +1986,11 @@
       </div>
       <div>
         <a href="#vista-pos" class="nav-view-trigger" data-view="pos" onclick="return btcSwitchView('pos', '', event);">Sistema POS</a> ·
+        <a href="#servicios-digitales">Servicios</a> ·
         <a href="#nosotros">Nosotros</a> ·
         <a href="#faq">FAQ POS</a> ·
         <a href="#soporte">Soporte</a> ·
-        <a href="#vista-delivery" class="nav-view-trigger" data-view="delivery" onclick="return btcSwitchView('delivery', '', event);">PedidosYa y Uber Eats</a>
+        <a href="#vista-delivery" class="nav-view-trigger" data-view="delivery" onclick="return btcSwitchView('delivery', '', event);">Delivery</a>
       </div>
     </div>
   </footer>
@@ -1842,15 +2003,12 @@
     // CONFIGURACIÓN INTERNA (NO EXPUESTA EN EL DOM VISIBLE)
     // =========================================================================
     var BTC_INTERNAL_CONFIG = {
-      // Número de WhatsApp receptor codificado internamente (no se muestra en pantalla)
       waTargetCodes: [49, 56, 52, 57, 53, 52, 53, 56, 54, 48, 56],
-      // Correo de soporte codificado internamente (no se muestra en el DOM ni texto visible)
       supportMailCodes: [99, 97, 114, 108, 111, 115, 109, 97, 110, 117, 101, 108, 100, 101, 108, 97, 114, 111, 115, 97, 48, 49, 48, 64, 103, 109, 97, 105, 108, 46, 99, 111, 109],
-      // Opcional: endpoint propio (Cloudflare Worker / FormSubmit / webhook) si deseas envío directo por API/POST
       whatsappApiEndpoint: "",
       emailApiEndpoint: "",
-      leadBackupKey: "btc_landing_leads_v2",
-      supportBackupKey: "btc_support_questions_v1"
+      leadBackupKey: "btc_landing_leads_v3",
+      supportBackupKey: "btc_support_questions_v2"
     };
 
     function decodeWaTarget() {
@@ -1859,7 +2017,6 @@
       for (var i = 0; i < codes.length; i++) {
         raw += String.fromCharCode(codes[i]);
       }
-      // Reconstruir número limpio de 11 dígitos (18495458608)
       return raw.replace(/^49/, "");
     }
 
@@ -1934,7 +2091,7 @@
       });
     }
 
-    // Selección de plan o paquete y desplazamiento al formulario de solicitudes
+    // Selección de plan, servicio o paquete y desplazamiento al formulario de solicitudes
     var interesSelect = document.getElementById("interesSelect");
     var planButtons = document.querySelectorAll(".select-plan");
     for (var p = 0; p < planButtons.length; p++) {
@@ -2018,21 +2175,19 @@
         "• Negocio: " + (payload.negocio || "No indicado"),
         "• Teléfono: " + (payload.telefono || "No indicado"),
         "• Rubro: " + (payload.rubro || "No indicado"),
-        "• Locales / cajas: " + (payload.locales || "No indicado"),
-        "• Plan / Paquete: " + (payload.interes || "BreakPOS")
+        "• Alcance / locales: " + (payload.locales || "No indicado"),
+        "• Plan / Servicio: " + (payload.interes || "BreakPOS")
       ];
       if (payload.mensaje) {
         lines.push("• Detalles: " + payload.mensaje);
       }
-      return lines.join("
-");
+      return lines.join("\n");
     }
 
     function sendLeadAutomaticallyToWhatsApp(payload) {
       var waNumber = decodeWaTarget();
       var messageText = buildWhatsAppMessage(payload);
 
-      // 1) Si existe un endpoint propio configurado (ej. Cloudflare Worker), enviar vía fetch/sendBeacon en segundo plano
       if (BTC_INTERNAL_CONFIG.whatsappApiEndpoint) {
         var bodyStr = JSON.stringify({
           to: waNumber,
@@ -2057,7 +2212,6 @@
         });
       }
 
-      // 2) Despacho automático desde el navegador usando iframe/fetch sin abrir pestaña de chat ni requerir que el usuario vaya al chat
       var waUrl = "https://api.whatsapp.com/send?phone=" + encodeURIComponent(waNumber) + "&text=" + encodeURIComponent(messageText);
 
       if (silentContainer) {
@@ -2152,11 +2306,10 @@
     function sendSupportQuestionPrivately(record) {
       var recipientEmail = decodeSupportEmail();
 
-      // Si hay un endpoint propio configurado (ej. Cloudflare Worker), enviar JSON en segundo plano
       if (BTC_INTERNAL_CONFIG.emailApiEndpoint) {
         var jsonBody = JSON.stringify({
           to: recipientEmail,
-          subject: "Soporte BreakPOS - " + (record.negocio || record.nombre),
+          subject: "Soporte - " + (record.negocio || record.nombre),
           support: record
         });
         if (navigator && typeof navigator.sendBeacon === "function") {
@@ -2177,14 +2330,13 @@
         });
       }
 
-      // Envío vía formulario oculto hacia servicio de correo público compatible con AJAX sin exponer la dirección en el DOM
       var formData = new FormData();
       formData.append("nombre", record.nombre);
       formData.append("negocio", record.negocio);
       formData.append("correo_cliente", record.correoCliente || "No proporcionado");
       formData.append("tema", record.tema);
       formData.append("pregunta", record.pregunta);
-      formData.append("_subject", "Soporte BreakPOS: " + record.tema + " (" + record.negocio + ")");
+      formData.append("_subject", "Soporte: " + record.tema + " (" + record.negocio + ")");
       formData.append("_template", "table");
 
       var ajaxUrl = "https://formsubmit.co/ajax/" + encodeURIComponent(recipientEmail);
@@ -2216,7 +2368,7 @@
           correoCliente: String(fd.get("soporte_correo") || "").trim(),
           tema: String(fd.get("soporte_tema") || "Duda general sobre BreakPOS").trim(),
           pregunta: String(fd.get("soporte_pregunta") || "").trim(),
-          origen: "soporte-breakpos",
+          origen: "soporte-btc",
           fecha: new Date().toISOString()
         };
 
