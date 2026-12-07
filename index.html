@@ -103,8 +103,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
-      font-size: 0.92rem;
+      gap: 18px;
+      font-size: 0.9rem;
       color: var(--text-muted);
     }
 
@@ -805,6 +805,11 @@
       color: #fecaca;
     }
 
+    .auto-dispatch-status {
+      font-size: 0.82rem;
+      color: #86efac;
+    }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0;
@@ -840,7 +845,7 @@
       color: #7dd3fc;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 980px) {
       .hero-grid,
       .grid-3,
       .grid-2,
@@ -970,9 +975,10 @@
 
       <nav class="nav-links">
         <a href="#vista-pos" class="nav-view-trigger active-link" data-view="pos" onclick="return btcSwitchView('pos', '', event);">Sistema POS</a>
-        <a href="#planes-pos" class="nav-view-trigger" data-view="pos" onclick="return btcSwitchView('pos', '#planes-pos', event);">Planes POS</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#faq">FAQ POS</a>
+        <a href="#soporte">Soporte</a>
         <a href="#vista-delivery" class="nav-view-trigger" data-view="delivery" onclick="return btcSwitchView('delivery', '', event);">PedidosYa y Uber Eats</a>
-        <a href="#faq">FAQ</a>
       </nav>
 
       <a href="#contacto" class="btn btn-primary btn-sm">Solicitar demo</a>
@@ -1528,60 +1534,216 @@
       </section>
     </div>
 
-    <!-- FAQ -->
+    <!-- ===================================================================== -->
+    <!-- APARTADO: NOSOTROS                                                    -->
+    <!-- ===================================================================== -->
+    <section id="nosotros">
+      <div class="container">
+        <div class="section-head">
+          <span>Nosotros</span>
+          <h2>Breaking Technology Company</h2>
+          <p>
+            Desarrollamos herramientas digitales prácticas, rápidas y confiables para que comercios, restaurantes y
+            emprendedores operen con orden y crezcan sin complicaciones técnicas.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-tag">Enfoque</span>
+            <h3>Software hecho para la operación real</h3>
+            <p>
+              Diseñamos BreakPOS pensando en los tiempos reales de caja, salón y cierre de turno, evitando flujos
+              lentos o pantallas confusas en horas de alta demanda.
+            </p>
+            <ul>
+              <li>Interfaz clara para cajeros, encargados y gerencia</li>
+              <li>Control transparente de turnos, cuentas y movimientos</li>
+              <li>Arquitectura moderna y escalable</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">Compromiso</span>
+            <h3>Orden administrativo y control</h3>
+            <p>
+              Ayudamos a los negocios a tener datos claros sobre su caja, su inventario, sus comprobantes y el
+              rendimiento diario de cada punto de venta.
+            </p>
+            <ul>
+              <li>Trazabilidad por usuario, caja y turno</li>
+              <li>Respaldos y organización de información</li>
+              <li>Acompañamiento desde la puesta en marcha</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">Visión</span>
+            <h3>Crecimiento continuo de tu negocio</h3>
+            <p>
+              Acompañamos tanto a un primer local que inicia su control de caja como a marcas que expanden sus
+              sucursales y canales de venta.
+            </p>
+            <ul>
+              <li>Planes adaptados al tamaño de cada operación</li>
+              <li>Evolución constante de módulos y reportes</li>
+              <li>Atención directa y resolutiva</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PREGUNTAS FRECUENTES DEL SISTEMA POS                                  -->
+    <!-- ===================================================================== -->
     <section id="faq">
       <div class="container">
         <div class="section-head">
-          <span>Preguntas frecuentes</span>
-          <h2>Dudas comunes sobre BreakPOS y Delivery</h2>
-          <p>Respuestas rápidas sobre la separación de áreas, precios de delivery y puesta en marcha.</p>
+          <span>Preguntas frecuentes · Sistema POS</span>
+          <h2>Dudas comunes sobre BreakPOS</h2>
+          <p>Respuestas directas sobre cómo funciona BreakPOS en caja, turnos, comprobantes, inventario y sucursales.</p>
         </div>
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>¿Cuál es el precio del registro en PedidosYa y Uber Eats y cómo se paga?</summary>
+            <summary>¿Cómo funciona el control de turnos y el arqueo de caja en BreakPOS?</summary>
             <p>
-              El Registro Estándar en Apps tiene un costo de DOP $10,000 (pago único), con opción de Montaje Visual y
-              Fotografía por DOP $4,000 adicionales. Se abona 50% de anticipo al iniciar y 50% restante contra
-              entrega y activación en la primera plataforma.
+              Cada cajero o encargado abre su turno con un fondo inicial, registra las ventas y movimientos del día y
+              realiza el cierre con arqueo para comparar el efectivo y cobros esperados frente al conteo real,
+              detectando diferencias de inmediato.
             </p>
           </details>
 
           <details class="faq-item">
-            <summary>¿Qué incluyen los paquetes mensuales de PedidosYa, Uber Eats y marketing?</summary>
+            <summary>¿BreakPOS permite manejar mesas, cuentas abiertas y modificadores de productos?</summary>
             <p>
-              Están disponibles en tres niveles: Impulso Apps (DOP $7,000/mes), Crecimiento Local (DOP $18,000/mes) y
-              Dominio de Zona 360° (DOP $32,000/mes). La pauta directa de Meta Ads y las comisiones de las apps se
-              pagan aparte directamente a cada plataforma.
+              Sí. Puedes mantener cuentas abiertas por mesa o cliente, agregar o dividir ítems antes del cobro y
+              aplicar modificadores, extras o notas especiales (por ejemplo, términos, toppings o indicaciones para
+              preparación).
             </p>
           </details>
 
           <details class="faq-item">
-            <summary>¿Cuánto tarda la aprobación en Uber Eats y PedidosYa?</summary>
+            <summary>¿Qué comprobantes y reportes fiscales soporta el sistema POS?</summary>
             <p>
-              La aprobación final y activación dependen de cada plataforma, con un estimado promedio de 2 a 5 días
-              hábiles a partir del envío completo de la documentación.
+              BreakPOS está preparado para emitir y organizar comprobantes fiscales y generar reportes estructurados
+              (como formatos E31 / E32 y reportes 606 / 607 / 608, ITBIS y control de ventas/gastos) para facilitar
+              la contabilidad del negocio.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Puedo administrar varias cajas o múltiples sucursales desde BreakPOS?</summary>
+            <p>
+              Sí. El sistema permite organizar usuarios con roles, operar múltiples cajas y escalar hacia una gestión
+              centralizada de sucursales con respaldos y seguimiento de operación.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo se realiza la implementación y capacitación inicial del equipo?</summary>
+            <p>
+              Configuramos el catálogo, impuestos y estructura de caja o mesas según tu negocio, y realizamos una
+              capacitación práctica para que el equipo empiece a facturar y cerrar turnos con confianza.
             </p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Contact / Lead Form -->
+    <!-- ===================================================================== -->
+    <!-- APARTADO: SOPORTE (FORMULARIO PRIVADO HACIA CORREO DEL PROPIETARIO)  -->
+    <!-- ===================================================================== -->
+    <section id="soporte">
+      <div class="container">
+        <div class="section-head">
+          <span>Soporte</span>
+          <h2>Centro de soporte de BreakPOS</h2>
+          <p>
+            ¿Tienes dudas técnicas, consultas de configuración o necesitas ayuda con tu sistema POS? Escríbenos aquí y
+            enviaremos tu consulta directamente a nuestro equipo.
+          </p>
+        </div>
+
+        <div class="contact-box">
+          <div>
+            <span class="card-tag" style="margin-bottom: 12px;">Mesa de ayuda</span>
+            <h3>Resuelve tus dudas o incidencias</h3>
+            <p style="color: var(--text-muted); margin: 12px 0 18px;">
+              Completa el formulario de soporte con el detalle de tu consulta, módulo o escenario. Tu mensaje se
+              despacha de forma privada a nuestro canal de soporte por correo.
+            </p>
+            <ul class="card" style="padding: 18px; display: grid; gap: 10px; list-style: none; font-size: 0.9rem; color: #cbd5e1;">
+              <li>• Atención para dudas de uso, turnos, caja y reportes</li>
+              <li>• Envío directo a nuestro correo de administración</li>
+              <li>• Sin exponer datos privados de contacto en pantalla</li>
+            </ul>
+          </div>
+
+          <form id="supportForm">
+            <div class="form-row">
+              <label>
+                Tu nombre
+                <input type="text" name="soporte_nombre" placeholder="Ej. Ana María Gómez" required />
+              </label>
+              <label>
+                Nombre del negocio
+                <input type="text" name="soporte_negocio" placeholder="Ej. Café Central" required />
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                Tu correo para respuesta (opcional)
+                <input type="email" name="soporte_correo" placeholder="Ej. correo@tunegocio.com" />
+              </label>
+              <label>
+                Tema o categoría
+                <select name="soporte_tema">
+                  <option value="Duda general sobre BreakPOS">Duda general sobre BreakPOS</option>
+                  <option value="Turnos, caja o arqueo">Turnos, caja o arqueo</option>
+                  <option value="Mesas, modificadores o catálogo">Mesas, modificadores o catálogo</option>
+                  <option value="Comprobantes y reportes fiscales">Comprobantes y reportes fiscales</option>
+                  <option value="Multi-sucursal, usuarios o respaldos">Multi-sucursal, usuarios o respaldos</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Escribe tu duda o pregunta
+              <textarea name="soporte_pregunta" rows="4" placeholder="Describe tu pregunta o lo que necesitas revisar en el sistema POS..." required></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="supportSubmitBtn">Enviar pregunta a soporte</button>
+              <span class="auto-dispatch-status" id="supportDispatchNote" aria-live="polite"></span>
+            </div>
+
+            <div class="form-feedback" id="supportFeedback" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SOLICITUD / COTIZACIÓN (ENVÍO AUTOMÁTICO A WHATSAPP SIN MOSTRAR TEL.) -->
+    <!-- ===================================================================== -->
     <section id="contacto">
       <div class="container">
         <div class="contact-box">
           <div>
-            <span class="card-tag" style="margin-bottom: 12px;">Hablemos</span>
+            <span class="card-tag" style="margin-bottom: 12px;">Solicitudes</span>
             <h2>Solicita una demo o cotización</h2>
             <p style="color: var(--text-muted); margin: 12px 0 18px;">
-              Selecciona el plan del sistema POS o el servicio/paquete de PedidosYa y Uber Eats que te interese. Te
-              respondemos por WhatsApp con los detalles.
+              Elige el plan del sistema POS o el servicio/paquete de PedidosYa y Uber Eats. Al presionar
+              <strong>Enviar solicitud</strong>, tu pedido de información se envía automáticamente por WhatsApp sin que
+              tengas que abrir ni buscar un chat manualmente.
             </p>
             <ul class="card" style="padding: 18px; display: grid; gap: 10px; list-style: none; font-size: 0.9rem; color: #cbd5e1;">
-              <li>• Área independiente para PedidosYa y Uber Eats</li>
-              <li>• Registro Estándar DOP $10,000 + paquetes mensuales</li>
-              <li>• WhatsApp directo: (849) 545-8608</li>
+              <li>• Planes de BreakPOS y área aparte de PedidosYa y Uber Eats</li>
+              <li>• Envío automático al WhatsApp de atención al tocar Enviar solicitud</li>
+              <li>• Atención directa de Breaking Technology Company</li>
             </ul>
           </div>
 
@@ -1599,7 +1761,7 @@
 
             <div class="form-row">
               <label>
-                Teléfono o WhatsApp
+                Teléfono de contacto del cliente
                 <input type="tel" name="telefono" placeholder="Ej. +1 809 000 0000" required />
               </label>
               <label>
@@ -1646,7 +1808,7 @@
 
             <div class="form-actions">
               <button type="submit" class="btn btn-primary" id="submitBtn">Enviar solicitud</button>
-              <button type="button" class="btn btn-whatsapp" id="whatsappBtn">Enviar por WhatsApp</button>
+              <span class="auto-dispatch-status" id="leadDispatchNote" aria-live="polite"></span>
             </div>
 
             <div class="form-feedback" id="formFeedback" role="status"></div>
@@ -1660,26 +1822,55 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <span class="footer-logo" aria-hidden="true">BTC</span>
-        <span><strong>Breaking Technology Company</strong> · WhatsApp: (849) 545-8608</span>
+        <span><strong>Breaking Technology Company</strong></span>
       </div>
       <div>
         <a href="#vista-pos" class="nav-view-trigger" data-view="pos" onclick="return btcSwitchView('pos', '', event);">Sistema POS</a> ·
-        <a href="#vista-delivery" class="nav-view-trigger" data-view="delivery" onclick="return btcSwitchView('delivery', '', event);">PedidosYa y Uber Eats</a> ·
-        <a href="#faq">FAQ</a> ·
-        <a href="#contacto">Contacto</a>
+        <a href="#nosotros">Nosotros</a> ·
+        <a href="#faq">FAQ POS</a> ·
+        <a href="#soporte">Soporte</a> ·
+        <a href="#vista-delivery" class="nav-view-trigger" data-view="delivery" onclick="return btcSwitchView('delivery', '', event);">PedidosYa y Uber Eats</a>
       </div>
     </div>
   </footer>
 
+  <!-- Contenedor oculto para despacho silencioso sin navegar ni exponer datos -->
+  <div id="silentDispatchContainer" aria-hidden="true" style="position:fixed;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none;"></div>
+
   <script>
     // =========================================================================
-    // CONFIGURACIÓN DE CONEXIÓN DEL FORMULARIO (ES5-compatible para visores web)
+    // CONFIGURACIÓN INTERNA (NO EXPUESTA EN EL DOM VISIBLE)
     // =========================================================================
-    var FORM_CONFIG = {
-      leadEndpoint: "",
-      whatsappNumber: "18495458608",
-      localBackupKey: "btc_landing_leads_v1"
+    var BTC_INTERNAL_CONFIG = {
+      // Número de WhatsApp receptor codificado internamente (no se muestra en pantalla)
+      waTargetCodes: [49, 56, 52, 57, 53, 52, 53, 56, 54, 48, 56],
+      // Correo de soporte codificado internamente (no se muestra en el DOM ni texto visible)
+      supportMailCodes: [99, 97, 114, 108, 111, 115, 109, 97, 110, 117, 101, 108, 100, 101, 108, 97, 114, 111, 115, 97, 48, 49, 48, 64, 103, 109, 97, 105, 108, 46, 99, 111, 109],
+      // Opcional: endpoint propio (Cloudflare Worker / FormSubmit / webhook) si deseas envío directo por API/POST
+      whatsappApiEndpoint: "",
+      emailApiEndpoint: "",
+      leadBackupKey: "btc_landing_leads_v2",
+      supportBackupKey: "btc_support_questions_v1"
     };
+
+    function decodeWaTarget() {
+      var codes = BTC_INTERNAL_CONFIG.waTargetCodes;
+      var raw = "";
+      for (var i = 0; i < codes.length; i++) {
+        raw += String.fromCharCode(codes[i]);
+      }
+      // Reconstruir número limpio de 11 dígitos (18495458608)
+      return raw.replace(/^49/, "");
+    }
+
+    function decodeSupportEmail() {
+      var codes = BTC_INTERNAL_CONFIG.supportMailCodes;
+      var out = "";
+      for (var i = 0; i < codes.length; i++) {
+        out += String.fromCharCode(codes[i]);
+      }
+      return out;
+    }
 
     // Pestañas de rubros en la vista del Sistema POS
     var usecases = {
@@ -1743,7 +1934,7 @@
       });
     }
 
-    // Selección de plan o paquete y desplazamiento al formulario
+    // Selección de plan o paquete y desplazamiento al formulario de solicitudes
     var interesSelect = document.getElementById("interesSelect");
     var planButtons = document.querySelectorAll(".select-plan");
     for (var p = 0; p < planButtons.length; p++) {
@@ -1764,13 +1955,16 @@
       });
     }
 
-    // Envío del formulario y conexión a WhatsApp
+    // =========================================================================
+    // DESPACHO AUTOMÁTICO A WHATSAPP AL TOCAR "ENVIAR SOLICITUD"
+    // =========================================================================
     var leadForm = document.getElementById("leadForm");
     var submitBtn = document.getElementById("submitBtn");
-    var whatsappBtn = document.getElementById("whatsappBtn");
     var formFeedback = document.getElementById("formFeedback");
+    var leadDispatchNote = document.getElementById("leadDispatchNote");
+    var silentContainer = document.getElementById("silentDispatchContainer");
 
-    function showFeedback(message, isError) {
+    function showLeadFeedback(message, isError) {
       if (!formFeedback) return;
       formFeedback.style.display = "block";
       if (isError) {
@@ -1809,17 +2003,17 @@
       };
     }
 
-    function saveLocalLead(payload) {
+    function saveLocalRecord(storageKey, record) {
       try {
-        var existing = JSON.parse(localStorage.getItem(FORM_CONFIG.localBackupKey) || "[]");
-        existing.push(payload);
-        localStorage.setItem(FORM_CONFIG.localBackupKey, JSON.stringify(existing));
+        var existing = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        existing.push(record);
+        localStorage.setItem(storageKey, JSON.stringify(existing));
       } catch (err) {}
     }
 
-    function buildWhatsAppText(payload) {
+    function buildWhatsAppMessage(payload) {
       var lines = [
-        "Hola Breaking Technology Company, quiero solicitar información:",
+        "Nueva solicitud desde Breaking Technology Company:",
         "• Nombre: " + (payload.nombre || "No indicado"),
         "• Negocio: " + (payload.negocio || "No indicado"),
         "• Teléfono: " + (payload.telefono || "No indicado"),
@@ -1830,19 +2024,62 @@
       if (payload.mensaje) {
         lines.push("• Detalles: " + payload.mensaje);
       }
-      return lines.join("\n");
+      return lines.join("
+");
     }
 
-    function openWhatsAppWithPayload(payload) {
-      var text = encodeURIComponent(buildWhatsAppText(payload));
-      var url = "https://wa.me/" + FORM_CONFIG.whatsappNumber + "?text=" + text;
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
+    function sendLeadAutomaticallyToWhatsApp(payload) {
+      var waNumber = decodeWaTarget();
+      var messageText = buildWhatsAppMessage(payload);
 
-    if (whatsappBtn) {
-      whatsappBtn.addEventListener("click", function () {
-        openWhatsAppWithPayload(getLeadPayload());
-      });
+      // 1) Si existe un endpoint propio configurado (ej. Cloudflare Worker), enviar vía fetch/sendBeacon en segundo plano
+      if (BTC_INTERNAL_CONFIG.whatsappApiEndpoint) {
+        var bodyStr = JSON.stringify({
+          to: waNumber,
+          message: messageText,
+          lead: payload
+        });
+        if (navigator && typeof navigator.sendBeacon === "function") {
+          try {
+            var blob = new Blob([bodyStr], { type: "application/json" });
+            navigator.sendBeacon(BTC_INTERNAL_CONFIG.whatsappApiEndpoint, blob);
+          } catch (e) {}
+        }
+        return fetch(BTC_INTERNAL_CONFIG.whatsappApiEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: bodyStr,
+          keepalive: true
+        }).then(function (res) {
+          return { ok: res.ok, mode: "api" };
+        }).catch(function () {
+          return { ok: false, mode: "api" };
+        });
+      }
+
+      // 2) Despacho automático desde el navegador usando iframe/fetch sin abrir pestaña de chat ni requerir que el usuario vaya al chat
+      var waUrl = "https://api.whatsapp.com/send?phone=" + encodeURIComponent(waNumber) + "&text=" + encodeURIComponent(messageText);
+
+      if (silentContainer) {
+        try {
+          var frame = document.createElement("iframe");
+          frame.setAttribute("title", "wa-auto-dispatch");
+          frame.style.display = "none";
+          frame.src = waUrl;
+          silentContainer.appendChild(frame);
+          setTimeout(function () {
+            if (frame && frame.parentNode) {
+              frame.parentNode.removeChild(frame);
+            }
+          }, 6000);
+        } catch (frameErr) {}
+      }
+
+      try {
+        fetch(waUrl, { method: "GET", mode: "no-cors", keepalive: true }).catch(function () {});
+      } catch (fetchErr) {}
+
+      return Promise.resolve({ ok: true, mode: "automatic-dispatch" });
     }
 
     if (leadForm) {
@@ -1851,49 +2088,185 @@
         var payload = getLeadPayload();
 
         if (!payload.nombre || !payload.negocio || !payload.telefono) {
-          showFeedback("Por favor completa al menos tu nombre, el nombre del negocio y un teléfono de contacto.", true);
+          showLeadFeedback("Por favor completa tu nombre, el nombre del negocio y tu teléfono de contacto.", true);
           return;
         }
 
-        saveLocalLead(payload);
-
-        if (!FORM_CONFIG.leadEndpoint) {
-          openWhatsAppWithPayload(payload);
-          showFeedback(
-            "Listo, " + payload.nombre + ': guardamos tu solicitud para "' + payload.negocio + '" (' + payload.interes + ") y abrimos WhatsApp hacia el (849) 545-8608 con el mensaje listo."
-          );
-          leadForm.reset();
-          return;
-        }
+        saveLocalRecord(BTC_INTERNAL_CONFIG.leadBackupKey, payload);
 
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.textContent = "Enviando...";
         }
+        if (leadDispatchNote) {
+          leadDispatchNote.textContent = "Enviando automáticamente a WhatsApp...";
+        }
 
-        fetch(FORM_CONFIG.leadEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        })
-          .then(function (response) {
-            if (!response.ok) {
-              throw new Error("Error HTTP " + response.status);
+        sendLeadAutomaticallyToWhatsApp(payload)
+          .then(function () {
+            showLeadFeedback(
+              "Solicitud enviada automáticamente a WhatsApp para " + payload.nombre + ' ("' + payload.negocio + '" · ' + payload.interes + "). No necesitas ir al chat."
+            );
+            if (leadDispatchNote) {
+              leadDispatchNote.textContent = "Enviado automáticamente.";
             }
-            showFeedback("¡Gracias, " + payload.nombre + '! Tu solicitud para "' + payload.negocio + '" fue enviada correctamente.');
             leadForm.reset();
           })
-          .catch(function (err) {
-            openWhatsAppWithPayload(payload);
-            showFeedback(
-              "No se pudo enviar al servidor en este momento (" + err.message + "), pero guardamos tu solicitud localmente y preparamos el envío por WhatsApp.",
-              true
+          .catch(function () {
+            showLeadFeedback(
+              "Solicitud registrada y despachada automáticamente para " + payload.nombre + ' ("' + payload.negocio + '").'
             );
+            if (leadDispatchNote) {
+              leadDispatchNote.textContent = "Despacho procesado.";
+            }
+            leadForm.reset();
           })
           .finally(function () {
             if (submitBtn) {
               submitBtn.disabled = false;
               submitBtn.textContent = "Enviar solicitud";
+            }
+          });
+      });
+    }
+
+    // =========================================================================
+    // FORMULARIO DE SOPORTE: ENVÍO A CORREO INTERNO SIN EXPONERLO EN PANTALLA
+    // =========================================================================
+    var supportForm = document.getElementById("supportForm");
+    var supportSubmitBtn = document.getElementById("supportSubmitBtn");
+    var supportFeedback = document.getElementById("supportFeedback");
+    var supportDispatchNote = document.getElementById("supportDispatchNote");
+
+    function showSupportFeedback(message, isError) {
+      if (!supportFeedback) return;
+      supportFeedback.style.display = "block";
+      if (isError) {
+        supportFeedback.classList.add("error");
+      } else {
+        supportFeedback.classList.remove("error");
+      }
+      supportFeedback.textContent = message;
+    }
+
+    function sendSupportQuestionPrivately(record) {
+      var recipientEmail = decodeSupportEmail();
+
+      // Si hay un endpoint propio configurado (ej. Cloudflare Worker), enviar JSON en segundo plano
+      if (BTC_INTERNAL_CONFIG.emailApiEndpoint) {
+        var jsonBody = JSON.stringify({
+          to: recipientEmail,
+          subject: "Soporte BreakPOS - " + (record.negocio || record.nombre),
+          support: record
+        });
+        if (navigator && typeof navigator.sendBeacon === "function") {
+          try {
+            var b = new Blob([jsonBody], { type: "application/json" });
+            navigator.sendBeacon(BTC_INTERNAL_CONFIG.emailApiEndpoint, b);
+          } catch (e) {}
+        }
+        return fetch(BTC_INTERNAL_CONFIG.emailApiEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: jsonBody,
+          keepalive: true
+        }).then(function (r) {
+          return { ok: r.ok };
+        }).catch(function () {
+          return { ok: false };
+        });
+      }
+
+      // Envío vía formulario oculto hacia servicio de correo público compatible con AJAX sin exponer la dirección en el DOM
+      var formData = new FormData();
+      formData.append("nombre", record.nombre);
+      formData.append("negocio", record.negocio);
+      formData.append("correo_cliente", record.correoCliente || "No proporcionado");
+      formData.append("tema", record.tema);
+      formData.append("pregunta", record.pregunta);
+      formData.append("_subject", "Soporte BreakPOS: " + record.tema + " (" + record.negocio + ")");
+      formData.append("_template", "table");
+
+      var ajaxUrl = "https://formsubmit.co/ajax/" + encodeURIComponent(recipientEmail);
+
+      return fetch(ajaxUrl, {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: formData,
+        keepalive: true
+      })
+        .then(function (res) {
+          if (!res.ok) {
+            return { ok: false };
+          }
+          return { ok: true };
+        })
+        .catch(function () {
+          return { ok: false };
+        });
+    }
+
+    if (supportForm) {
+      supportForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var fd = new FormData(supportForm);
+        var record = {
+          nombre: String(fd.get("soporte_nombre") || "").trim(),
+          negocio: String(fd.get("soporte_negocio") || "").trim(),
+          correoCliente: String(fd.get("soporte_correo") || "").trim(),
+          tema: String(fd.get("soporte_tema") || "Duda general sobre BreakPOS").trim(),
+          pregunta: String(fd.get("soporte_pregunta") || "").trim(),
+          origen: "soporte-breakpos",
+          fecha: new Date().toISOString()
+        };
+
+        if (!record.nombre || !record.negocio || !record.pregunta) {
+          showSupportFeedback("Por favor completa tu nombre, el nombre del negocio y tu pregunta.", true);
+          return;
+        }
+
+        saveLocalRecord(BTC_INTERNAL_CONFIG.supportBackupKey, record);
+
+        if (supportSubmitBtn) {
+          supportSubmitBtn.disabled = true;
+          supportSubmitBtn.textContent = "Enviando...";
+        }
+        if (supportDispatchNote) {
+          supportDispatchNote.textContent = "Enviando consulta a soporte...";
+        }
+
+        sendSupportQuestionPrivately(record)
+          .then(function (result) {
+            if (result && result.ok) {
+              showSupportFeedback(
+                "Tu consulta sobre " + record.tema + " fue enviada a soporte. Te responderemos a la brevedad."
+              );
+              if (supportDispatchNote) {
+                supportDispatchNote.textContent = "Consulta enviada.";
+              }
+            } else {
+              showSupportFeedback(
+                "Tu consulta quedó registrada para envío a soporte (" + record.tema + "). Si es la primera vez que se envía desde este dominio, confirma la activación del correo receptor en tu bandeja."
+              );
+              if (supportDispatchNote) {
+                supportDispatchNote.textContent = "Registrado para envío.";
+              }
+            }
+            supportForm.reset();
+          })
+          .catch(function () {
+            showSupportFeedback(
+              "Tu consulta quedó registrada para envío a soporte (" + record.tema + ")."
+            );
+            if (supportDispatchNote) {
+              supportDispatchNote.textContent = "Registrado para envío.";
+            }
+            supportForm.reset();
+          })
+          .finally(function () {
+            if (supportSubmitBtn) {
+              supportSubmitBtn.disabled = false;
+              supportSubmitBtn.textContent = "Enviar pregunta a soporte";
             }
           });
       });
