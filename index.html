@@ -1830,8 +1830,7 @@
       if (payload.mensaje) {
         lines.push("• Detalles: " + payload.mensaje);
       }
-      return lines.join("
-");
+      return lines.join("\n");
     }
 
     function openWhatsAppWithPayload(payload) {
