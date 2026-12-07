@@ -367,6 +367,8 @@
       border-radius: var(--radius);
       padding: 24px;
       transition: border-color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
     }
 
     .card:hover {
@@ -376,6 +378,7 @@
 
     .card-tag {
       display: inline-block;
+      align-self: flex-start;
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--accent);
@@ -479,6 +482,61 @@
       font-size: 0.85rem;
       color: var(--text-muted);
       margin-bottom: 16px;
+    }
+
+    .plan-footer {
+      margin-top: auto;
+      padding-top: 20px;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 900px;
+    }
+
+    details.faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    details.faq-item[open] {
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.98rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
     }
 
     /* Contact / Lead Form */
@@ -616,6 +674,7 @@
         <a href="#servicios">Servicios</a>
         <a href="#rubros">Rubros</a>
         <a href="#planes">Planes</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
       <a href="#contacto" class="btn btn-primary btn-sm">Solicitar demo</a>
@@ -633,8 +692,8 @@
           </h1>
           <p>
             En <strong>Breaking Technology Company</strong> desarrollamos software de punto de venta pensado para operar
-            con rapidez en caja, mesas y canales de venta, junto con servicios de implementación, soporte e
-            integraciones para múltiples locales.
+            con rapidez en caja, mesas y canales de venta, junto con servicios de alta en PedidosYa y Uber Eats,
+            implementación, soporte e integraciones para múltiples locales.
           </p>
           <div class="hero-actions">
             <a href="#contacto" class="btn btn-primary">Agendar demostración</a>
@@ -646,8 +705,8 @@
               <span>Sucursales, cajas y turnos</span>
             </div>
             <div class="metric">
-              <strong>Modo continuo</strong>
-              <span>Respaldo local y sincronización</span>
+              <strong>Delivery y POS</strong>
+              <span>Alta en apps y operación unificada</span>
             </div>
             <div class="metric">
               <strong>Acompañamiento</strong>
@@ -673,12 +732,12 @@
           </div>
           <ul class="preview-list">
             <li>
-              <span>Comprobantes y reportes fiscales</span>
-              <strong>E31 / E32 / 606-608</strong>
+              <span>Registro y alta de comercios</span>
+              <strong>PedidosYa · Uber Eats</strong>
             </li>
             <li>
-              <span>Canales integrados</span>
-              <strong>Local · Delivery</strong>
+              <span>Comprobantes y reportes fiscales</span>
+              <strong>E31 / E32 / 606-608</strong>
             </li>
             <li>
               <span>Administración y supervisión</span>
@@ -709,7 +768,7 @@
             <ul>
               <li>Cuentas en espera y separación por mesa</li>
               <li>Modificadores, toppings o notas especiales</li>
-              <li>Soporte para canales locales y plataformas</li>
+              <li>Canales Local, PedidosYa y Uber Eats</li>
             </ul>
           </article>
 
@@ -762,6 +821,20 @@
           </article>
 
           <article class="card">
+            <span class="card-tag">Canales de entrega</span>
+            <h3>Registro y alta en PedidosYa y Uber Eats</h3>
+            <p>Gestionamos la inscripción y puesta a punto de tu negocio en plataformas de delivery si aún no estás registrado.</p>
+            <ul>
+              <li>Preparación y acompañamiento en el alta de PedidosYa y Uber Eats</li>
+              <li>Estructuración de carta, categorías, extras y precios para delivery</li>
+              <li>Alineación de pedidos y conciliación con tu operación diaria</li>
+            </ul>
+            <div class="plan-footer">
+              <button type="button" class="btn btn-secondary btn-sm select-plan" data-plan="Registro PedidosYa y Uber Eats">Solicitar alta en delivery</button>
+            </div>
+          </article>
+
+          <article class="card">
             <span class="card-tag">Continuidad</span>
             <h3>Soporte técnico y mantenimiento</h3>
             <p>Resolución ágil de dudas operativas, mantenimiento preventivo y respaldo continuo de tu operación.</p>
@@ -774,23 +847,12 @@
 
           <article class="card">
             <span class="card-tag">A medida</span>
-            <h3>Desarrollo web, bots e integraciones</h3>
-            <p>Construimos herramientas digitales conectadas a tu negocio para automatizar procesos y captar clientes.</p>
+            <h3>Desarrollo web, bots, integraciones y asesoría</h3>
+            <p>Construimos herramientas digitales conectadas a tu negocio y optimizamos procesos para reducir fugas.</p>
             <ul>
-              <li>Aplicaciones web y paneles administrativos</li>
-              <li>Bots de mensajería, notificaciones y flujos automáticos</li>
-              <li>Adaptaciones específicas por tipo de comercio</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <span class="card-tag">Operación</span>
-            <h3>Asesoría y optimización de procesos</h3>
-            <p>Ordenamos flujos de atención, control de caja y operación en canales digitales para reducir fugas.</p>
-            <ul>
-              <li>Estructuración de menús, combos y modificadores</li>
-              <li>Mejora en control de turnos, cierres y conciliación</li>
-              <li>Preparación para escalar a nuevas sucursales</li>
+              <li>Aplicaciones web, paneles administrativos y bots</li>
+              <li>Estructuración de menús, combos y control de turnos/cierres</li>
+              <li>Preparación operativa para escalar a nuevas sucursales</li>
             </ul>
           </article>
         </div>
@@ -816,15 +878,14 @@
           <div>
             <h3 id="usecaseTitle">Restaurantes y espacios de servicio a mesa</h3>
             <p id="usecaseDesc">
-              Coordina cuentas abiertas por mesa, modificadores de platos y bebidas, cierres de turno y reportes
-              diarios sin frenar el ritmo en horas pico.
+              Coordina cuentas abiertas por mesa, modificadores de platos y bebidas, cierres de turno, pedidos en salón/delivery y reportes diarios sin frenar el ritmo en horas pico.
             </p>
             <a href="#contacto" class="btn btn-primary btn-sm" id="usecaseCta">Cotizar para restaurante</a>
           </div>
           <div class="usecase-highlights" id="usecaseList">
             <div class="highlight-item">Control de mesas y órdenes en curso</div>
             <div class="highlight-item">Modificadores claros para cocina y barra</div>
-            <div class="highlight-item">Cierre de turno con arqueo y comprobantes</div>
+            <div class="highlight-item">Alta en PedidosYa y Uber Eats + cierres de turno</div>
           </div>
         </div>
       </div>
@@ -834,53 +895,90 @@
     <section id="planes">
       <div class="container">
         <div class="section-head">
-          <span>Modalidades</span>
-          <h2>Esquemas flexibles para empezar y crecer</h2>
-          <p>Ajustamos la propuesta según el tamaño de tu operación y el nivel de acompañamiento que necesites.</p>
+          <span>Modalidades ajustadas</span>
+          <h2>Planes flexibles según tu etapa y canales</h2>
+          <p>Elige el esquema que mejor se adapta a tu negocio, con opción de sumar alta en PedidosYa y Uber Eats o servicios puntuales.</p>
         </div>
 
         <div class="grid-3">
           <article class="card">
-            <span class="card-tag">1 Local</span>
-            <h3>Esencial</h3>
-            <p class="plan-label">Ideal para un restaurante, cafetería o punto de venta que inicia orden en caja.</p>
+            <span class="card-tag">Arranque · 1 Local</span>
+            <h3>Esencial POS</h3>
+            <p class="plan-label">Ideal para un local que inicia su operación con caja ordenada, turnos y comprobantes.</p>
             <ul>
-              <li>Acceso a BreakPOS para 1 sucursal</li>
-              <li>Configuración base y capacitación inicial</li>
-              <li>Soporte estándar de arranque</li>
+              <li>BreakPOS habilitado para 1 sucursal y caja principal</li>
+              <li>Configuración inicial de catálogo, impuestos y usuarios</li>
+              <li>Capacitación base y soporte de arranque</li>
             </ul>
-            <div style="margin-top: 20px;">
-              <button class="btn btn-secondary btn-sm select-plan" data-plan="Esencial (1 Local)">Solicitar este plan</button>
+            <div class="plan-footer">
+              <button class="btn btn-secondary btn-sm select-plan" data-plan="Esencial POS (1 Local)">Solicitar Esencial POS</button>
             </div>
           </article>
 
           <article class="card plan-featured">
-            <span class="card-tag">Crecimiento</span>
-            <h3>Multi-Sucursal</h3>
-            <p class="plan-label">Para negocios con varias cajas, turnos activos o expansión a múltiples locales.</p>
+            <span class="card-tag">Más elegido · Local + Delivery</span>
+            <h3>Crecimiento &amp; Delivery</h3>
+            <p class="plan-label">Para negocios que combinan salón/mostrador, delivery y gestión de múltiples turnos o cajas.</p>
             <ul>
-              <li>Gestión multi-caja y multi-sucursal</li>
-              <li>Seguimiento de inventario, turnos y reportes</li>
-              <li>Soporte prioritario y ajustes operativos</li>
+              <li>Todo lo de Esencial POS + soporte multi-caja / canales</li>
+              <li>Registro y alta en PedidosYa y Uber Eats (si aún no estás)</li>
+              <li>Acompañamiento en menú de delivery, turnos y cierres</li>
             </ul>
-            <div style="margin-top: 20px;">
-              <button class="btn btn-primary btn-sm select-plan" data-plan="Multi-Sucursal">Solicitar este plan</button>
+            <div class="plan-footer">
+              <button class="btn btn-primary btn-sm select-plan" data-plan="Crecimiento & Delivery">Solicitar Crecimiento &amp; Delivery</button>
             </div>
           </article>
 
           <article class="card">
-            <span class="card-tag">Personalizado</span>
-            <h3>Enterprise &amp; A Medida</h3>
-            <p class="plan-label">Para cadenas o empresas que requieren integraciones, desarrollos o flujos propios.</p>
+            <span class="card-tag">Escala · Multi-sucursal / A medida</span>
+            <h3>Multi-Sucursal &amp; Enterprise</h3>
+            <p class="plan-label">Para cadenas, varios locales o empresas que requieren integraciones, desarrollos o asesoría continua.</p>
             <ul>
-              <li>Adaptaciones y módulos a medida</li>
-              <li>Integraciones y automatizaciones dedicadas</li>
-              <li>Acompañamiento técnico continuo</li>
+              <li>Gestión multi-sucursal, inventario, auditoría y respaldos</li>
+              <li>Alta y coordinación en apps de delivery por sucursal</li>
+              <li>Desarrollo web, bots, integraciones y soporte prioritario</li>
             </ul>
-            <div style="margin-top: 20px;">
-              <button class="btn btn-secondary btn-sm select-plan" data-plan="Enterprise & A Medida">Pedir propuesta</button>
+            <div class="plan-footer">
+              <button class="btn btn-secondary btn-sm select-plan" data-plan="Multi-Sucursal & Enterprise">Pedir propuesta a medida</button>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span>Preguntas frecuentes</span>
+          <h2>Dudas comunes antes de empezar</h2>
+          <p>Respuestas rápidas sobre el alta en PedidosYa y Uber Eats, la puesta en marcha de BreakPOS y el soporte.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Cómo funciona el registro en PedidosYa y Uber Eats si mi negocio aún no está en las apps?</summary>
+            <p>
+              Te guiamos en la preparación de los datos y documentos requeridos, estructuramos tu menú, categorías,
+              modificadores y precios para delivery, y dejamos el canal alineado con la operación diaria de tu local.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Puedo contratar solo el registro en PedidosYa / Uber Eats o un servicio puntual sin tomar un plan mensual?</summary>
+            <p>
+              Sí. Puedes solicitar el registro en plataformas de delivery, una implementación específica, asesoría de
+              procesos o desarrollos a medida seleccionando la opción correspondiente en el formulario de contacto.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué necesito para iniciar con BreakPOS en mi negocio?</summary>
+            <p>
+              Solo coordinar una breve demo para conocer tu rubro, cantidad de cajas o sucursales y tu flujo de
+              trabajo. Con eso configuramos el catálogo, turnos, comprobantes y capacitamos a tu equipo.
+            </p>
+          </details>
         </div>
       </div>
     </section>
@@ -893,13 +991,13 @@
             <span class="card-tag" style="margin-bottom: 12px;">Hablemos</span>
             <h2>Solicita una demo o cotización</h2>
             <p style="color: var(--text-muted); margin: 12px 0 18px;">
-              Cuéntanos qué tipo de negocio tienes, cuántas sucursales o cajas manejas y qué servicios te interesan.
-              Te preparamos una propuesta adaptada a tu operación.
+              Cuéntanos qué tipo de negocio tienes, cuántas sucursales o cajas manejas y si necesitas registrar tu local
+              en PedidosYa o Uber Eats. Te preparamos una propuesta adaptada a tu operación.
             </p>
             <ul class="card" style="padding: 18px; display: grid; gap: 10px; list-style: none; font-size: 0.9rem; color: #cbd5e1;">
               <li>• Demostración guiada de BreakPOS</li>
-              <li>• Diagnóstico de necesidades de tu local</li>
-              <li>• Cotización clara de sistema y servicios</li>
+              <li>• Registro y puesta a punto en PedidosYa y Uber Eats</li>
+              <li>• WhatsApp directo: (849) 545-8608</li>
             </ul>
           </div>
 
@@ -940,17 +1038,18 @@
                 Plan o servicio de interés
                 <select name="interes" id="interesSelect">
                   <option value="BreakPOS · Demo general">BreakPOS · Demo general</option>
-                  <option value="Esencial (1 Local)">Esencial (1 Local)</option>
-                  <option value="Multi-Sucursal">Multi-Sucursal</option>
-                  <option value="Enterprise & A Medida">Enterprise &amp; A Medida</option>
-                  <option value="Desarrollo / Integraciones">Desarrollo / Integraciones</option>
+                  <option value="Esencial POS (1 Local)">Esencial POS (1 Local)</option>
+                  <option value="Crecimiento & Delivery">Crecimiento &amp; Delivery</option>
+                  <option value="Multi-Sucursal & Enterprise">Multi-Sucursal &amp; Enterprise</option>
+                  <option value="Registro PedidosYa y Uber Eats">Registro PedidosYa y Uber Eats</option>
+                  <option value="Desarrollo / Integraciones / Asesoría">Desarrollo / Integraciones / Asesoría</option>
                 </select>
               </label>
             </div>
 
             <label>
               Detalles o requerimientos
-              <textarea name="mensaje" rows="3" placeholder="Cuéntanos cómo operas hoy y qué te gustaría mejorar..."></textarea>
+              <textarea name="mensaje" rows="3" placeholder="Indícanos si ya estás en PedidosYa/Uber Eats, cómo operas hoy y qué te gustaría mejorar..."></textarea>
             </label>
 
             <div class="form-actions">
@@ -969,10 +1068,10 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <img src="mas-futurista-y-tecnologico.jpg" alt="Logo BTC" class="footer-logo" />
-        <span><strong>Breaking Technology Company</strong> · Sistema POS &amp; Soluciones Tecnológicas</span>
+        <span><strong>Breaking Technology Company</strong> · WhatsApp: (849) 545-8608</span>
       </div>
       <div>
-        <a href="#breakpos">BreakPOS</a> · <a href="#servicios">Servicios</a> · <a href="#contacto">Contacto</a>
+        <a href="#breakpos">BreakPOS</a> · <a href="#servicios">Servicios</a> · <a href="#planes">Planes</a> · <a href="#faq">FAQ</a> · <a href="#contacto">Contacto</a>
       </div>
     </div>
   </footer>
@@ -980,45 +1079,44 @@
   <script>
     // =========================================================================
     // CONFIGURACIÓN DE CONEXIÓN DEL FORMULARIO
-    // 1. Reemplaza LEAD_ENDPOINT con tu URL real (ej. Cloudflare Worker, API o webhook)
-    //    Déjalo vacío ("") para guardar localmente y usar WhatsApp mientras configuras el backend.
-    // 2. Reemplaza WHATSAPP_NUMBER con tu número en formato internacional sin "+" ni espacios.
+    // - whatsappNumber configurado en formato internacional RD: 18495458608
+    // - Si deseas enviar además a un endpoint/webhook propio, coloca la URL en leadEndpoint
     // =========================================================================
     const FORM_CONFIG = {
       leadEndpoint: "", // Ej.: "https://tu-worker.tu-dominio.workers.dev/api/leads"
-      whatsappNumber: "18090000000",
+      whatsappNumber: "18495458608",
       localBackupKey: "btc_landing_leads_v1"
     };
 
     const usecases = {
       restaurantes: {
         title: "Restaurantes y espacios de servicio a mesa",
-        desc: "Coordina cuentas abiertas por mesa, modificadores de platos y bebidas, cierres de turno y reportes diarios sin frenar el ritmo en horas pico.",
+        desc: "Coordina cuentas abiertas por mesa, modificadores de platos y bebidas, cierres de turno, pedidos en salón/delivery y reportes diarios sin frenar el ritmo en horas pico.",
         cta: "Cotizar para restaurante",
         items: [
           "Control de mesas y órdenes en curso",
           "Modificadores claros para cocina y barra",
-          "Cierre de turno con arqueo y comprobantes"
+          "Alta en PedidosYa y Uber Eats + cierres de turno"
         ]
       },
       fastfood: {
         title: "Heladerías, Fast Food y operación con Delivery",
-        desc: "Acelera el cobro en mostrador, personaliza extras o toppings con precisión y mantén el orden entre ventas en local y pedidos por delivery.",
+        desc: "Acelera el cobro en mostrador, personaliza extras o toppings con precisión y registra tu negocio en PedidosYa y Uber Eats si aún no está activo.",
         cta: "Cotizar para mostrador y delivery",
         items: [
+          "Registro y alta en PedidosYa y Uber Eats",
           "Venta rápida por categorías y extras",
-          "Seguimiento de pedidos por canal",
           "Control de turnos y cuadre de caja ágil"
         ]
       },
       multisucursal: {
         title: "Multi-sucursal y comercios en expansión",
-        desc: "Centraliza la operación de varias cajas o ubicaciones con estructura clara por sucursal, control de inventario, roles y respaldo.",
+        desc: "Centraliza la operación de varias cajas o ubicaciones con estructura clara por sucursal, control de inventario, roles, delivery y respaldo.",
         cta: "Cotizar solución multi-sucursal",
         items: [
           "Separación por sucursal, caja y usuario",
           "Inventario, auditoría y reportes consolidados",
-          "Soporte e integraciones a la medida"
+          "Soporte, delivery e integraciones a la medida"
         ]
       }
     };
@@ -1103,14 +1201,19 @@
         payload.mensaje ? `• Detalles: ${payload.mensaje}` : ""
       ]
         .filter(Boolean)
-        .join("\n");
+        .join("
+");
+    }
+
+    function openWhatsAppWithPayload(payload) {
+      const text = encodeURIComponent(buildWhatsAppText(payload));
+      const url = `https://wa.me/${FORM_CONFIG.whatsappNumber}?text=${text}`;
+      window.open(url, "_blank", "noopener,noreferrer");
     }
 
     whatsappBtn.addEventListener("click", () => {
       const payload = getLeadPayload();
-      const text = encodeURIComponent(buildWhatsAppText(payload));
-      const url = `https://wa.me/${FORM_CONFIG.whatsappNumber}?text=${text}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+      openWhatsAppWithPayload(payload);
     });
 
     leadForm.addEventListener("submit", async (e) => {
@@ -1125,8 +1228,9 @@
       saveLocalLead(payload);
 
       if (!FORM_CONFIG.leadEndpoint) {
+        openWhatsAppWithPayload(payload);
         showFeedback(
-          `Listo, ${payload.nombre}: guardamos tu solicitud para "${payload.negocio}" (${payload.interes}) en el respaldo local. También puedes enviarla al instante por WhatsApp o configurar FORM_CONFIG.leadEndpoint para enviarla a tu servidor.`
+          `Listo, ${payload.nombre}: guardamos tu solicitud para "${payload.negocio}" (${payload.interes}) y abrimos WhatsApp hacia el (849) 545-8608 con el mensaje listo.`
         );
         leadForm.reset();
         return;
@@ -1151,8 +1255,9 @@
         );
         leadForm.reset();
       } catch (err) {
+        openWhatsAppWithPayload(payload);
         showFeedback(
-          `No se pudo enviar al servidor en este momento (${err.message}), pero guardamos tu solicitud localmente para no perderla.`,
+          `No se pudo enviar al servidor en este momento (${err.message}), pero guardamos tu solicitud localmente y preparamos el envío por WhatsApp.`,
           true
         );
       } finally {
